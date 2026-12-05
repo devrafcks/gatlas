@@ -16,6 +16,7 @@
  *   public/brand/gatlas-mark.svg|png, gatlas-mascot-<variant>.svg|png
  *   public/og/default.png, public/og/<theme>.png, public/og/<expedition>.png
  */
+import { readFileSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -29,15 +30,17 @@ const out = (...p) => join(root, ...p);
 const only = process.argv[2];
 
 const VARIANTS = ["cartografo", "astronomo", "explorador", "naturalista", "historiador", "filosofo"];
-const FIELD = {
-  universo: { field: "#dde1ef", deep: "#2e3a66" },
-  planeta: { field: "#f1e0c3", deep: "#8f5320" },
-  natureza: { field: "#dde8cd", deep: "#3d6930" },
-  historia: { field: "#f1d9cf", deep: "#8a3b2e" },
-  humanidade: { field: "#d1e6e3", deep: "#205f65" },
+/** Domain skies: the same ink and deep pairs as THEME_STYLE[x].sky. */
+const SKY = {
+  universo: { ink: "#3a3fc0", deep: "#12164f" },
+  planeta: { ink: "#c0520b", deep: "#5a2104" },
+  natureza: { ink: "#2c7a3a", deep: "#0d3a19" },
+  historia: { ink: "#b2382a", deep: "#4f130c" },
+  humanidade: { ink: "#0b7381", deep: "#06353d" },
 };
-const FONT_CSS =
-  "https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght,GRAD,XTRA@8..144,25..151,100..1000,-200..150,323..603&family=Geist+Mono:wght@400;500&display=block";
+const FONT_CSS = "https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=block";
+const STARS = readFileSync(out("public/textures/stars.svg"), "utf8");
+const STARS_URL = `url("data:image/svg+xml;base64,${Buffer.from(STARS).toString("base64")}")`;
 
 async function save(path, data) {
   await mkdir(dirname(path), { recursive: true });
@@ -87,31 +90,28 @@ function ico(pngs) {
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-function ogHtml({ kicker, title, tagline, variant, field, deep }) {
-  const sprite = spriteSvg({ variant, tone: "ink" }, 300);
+function ogHtml({ label, title, tagline, variant, ink, deep }) {
+  const sprite = spriteSvg({ variant, outline: true }, 360);
   const long = title.length > 22;
   return `<!doctype html><html><head><link rel="stylesheet" href="${FONT_CSS}"><style>
   *{box-sizing:border-box;margin:0}
-  body{width:1200px;height:630px;background:#24352e;color:#f5f0e4;font-family:"Roboto Flex",sans-serif;overflow:hidden;position:relative}
-  .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(245,240,228,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(245,240,228,.07) 1px,transparent 1px);background-size:48px 48px}
-  .wrap{position:absolute;inset:0;display:grid;grid-template-columns:1fr 400px;padding:64px 64px 56px 72px}
+  body{width:1200px;height:630px;color:#fff;font-family:"Archivo",sans-serif;overflow:hidden;position:relative;
+    background:${STARS_URL} top center / 900px auto repeat-x,linear-gradient(165deg,${deep} 0%,${ink} 100%)}
+  .wrap{position:absolute;inset:0;display:grid;grid-template-columns:1fr 380px;padding:60px 56px 56px 72px}
   .left{display:flex;flex-direction:column;min-width:0}
-  .word{font-size:34px;font-weight:600;color:#c9ae6e;letter-spacing:-.01em}
-  .kicker{margin-top:auto;font-family:"Geist Mono",monospace;font-size:22px;color:#b8c4b6;letter-spacing:.06em;text-transform:uppercase}
-  h1{margin-top:14px;font-size:${long ? 84 : 112}px;line-height:.92;font-weight:640;letter-spacing:-.035em;font-variation-settings:"wdth" 72,"GRAD" -20,"XTRA" 430,"opsz" 144}
-  .tag{margin-top:20px;font-size:36px;line-height:1.15;font-weight:500;color:${field};max-width:640px}
-  .foot{margin-top:36px;font-size:20px;color:#aab6aa}
-  .disc{align-self:center;justify-self:end;width:380px;height:380px;border-radius:50%;background:${field};display:grid;place-items:center;position:relative;box-shadow:0 0 0 14px rgba(245,240,228,.06)}
-  .disc svg{margin-top:20px}
-  .ring{position:absolute;inset:-34px;border:1.5px dashed rgba(201,174,110,.55);border-radius:50%}
-  .dot{position:absolute;width:14px;height:14px;border-radius:50%;background:${deep};border:3px solid #f5f0e4;top:42px;right:30px}
-  </style></head><body><div class="grid"></div><div class="wrap"><div class="left">
-  <div class="word">gatlas.</div>
-  ${kicker ? `<div class="kicker">${esc(kicker)}</div>` : `<div style="margin-top:auto"></div>`}
+  .word{font-size:44px;font-weight:900;letter-spacing:-.04em;font-variation-settings:"wdth" 70}
+  .word b{color:#f07a1e}
+  h1{margin-top:auto;font-size:${title.length > 44 ? 84 : long ? 96 : 128}px;line-height:.88;font-weight:800;letter-spacing:-.03em;font-variation-settings:"wdth" 68}
+  .tag{margin-top:22px;font-size:34px;line-height:1.18;font-weight:500;color:rgba(255,255,255,.88);max-width:660px}
+  .foot{margin-top:34px;display:flex;gap:14px;align-items:center;font-size:21px;font-weight:600;color:rgba(255,255,255,.8)}
+  .pill{padding:9px 18px;border-radius:999px;background:linear-gradient(90deg,#ffe3a1,#ffbe63 55%,#ff9a3c);color:#2a1503}
+  .cat{align-self:end;justify-self:end;margin-bottom:-56px}
+  </style></head><body><div class="wrap"><div class="left">
+  <div class="word">gatlas<b>.</b></div>
   <h1>${esc(title)}</h1>
   ${tagline ? `<p class="tag">${esc(tagline)}</p>` : ""}
-  <p class="foot">gatlas.vercel.app · dados abertos, sem conta</p>
-  </div><div class="disc"><div class="ring"></div><div class="dot"></div>${sprite}</div></div></body></html>`;
+  <p class="foot">${label ? `<span class="pill">${esc(label)}</span>` : ""}<span>dados abertos, sem conta</span></p>
+  </div><div class="cat">${sprite}</div></div></body></html>`;
 }
 
 async function og(page, name, opts) {
@@ -137,7 +137,7 @@ if (!only || only === "icons") {
   await save(out("public/icons/icon-192.png"), await renderSvg(page, markSvg({}, 192), 192));
   await save(out("public/icons/icon-512.png"), await renderSvg(page, markSvg({}, 512), 512));
   // Maskable: mark scaled into the 80% safe zone on a full ink square.
-  const maskable = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512"><rect width="64" height="64" fill="#293B33"/><g transform="translate(6.4 6.4) scale(.8)">${markSvg({ background: false }, 64).replace(/^<svg[^>]*>|<\/svg>$/g, "")}</g></svg>`;
+  const maskable = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512"><rect width="64" height="64" fill="#08122F"/><g transform="translate(6.4 6.4) scale(.8)">${markSvg({ background: false }, 64).replace(/^<svg[^>]*>|<\/svg>$/g, "")}</g></svg>`;
   await save(out("public/icons/maskable-512.png"), await renderSvg(page, maskable, 512));
 }
 
@@ -151,21 +151,21 @@ if (!only || only === "mascot") {
 
 if (!only || only === "og") {
   await og(page, "default", {
-    title: "Um pequeno explorador em um mundo infinito.",
+    title: "O mundo é maior do que a nossa curiosidade consegue alcançar.",
     tagline: "15 expedições pelo céu, pela Terra e pela memória do mundo.",
     variant: "cartografo",
-    field: "#f1e0c3",
-    deep: "#a48a50",
+    ink: "#2554d0",
+    deep: "#071763",
   });
   for (const t of THEMES) {
-    const c = FIELD[t.slug];
+    const c = SKY[t.slug];
     const n = EXPEDITIONS.filter((e) => e.theme === t.slug).length;
-    await og(page, `tema-${t.slug}`, { kicker: `${n} ${n === 1 ? "expedição" : "expedições"}`, title: t.name, tagline: t.question, variant: t.mascot, ...c });
+    await og(page, `tema-${t.slug}`, { label: `${n} ${n === 1 ? "expedição" : "expedições"}`, title: t.name, tagline: t.question, variant: t.mascot, ...c });
   }
   for (const e of EXPEDITIONS) {
-    const c = FIELD[e.theme];
+    const c = SKY[e.theme];
     const theme = THEMES.find((t) => t.slug === e.theme);
-    await og(page, e.slug, { kicker: `Expedição ${String(e.id).padStart(2, "0")} · ${theme.name}`, title: e.title, tagline: e.tagline, variant: e.mascot, ...c });
+    await og(page, e.slug, { label: `Expedição ${String(e.id).padStart(2, "0")} · ${theme.name}`, title: e.title, tagline: e.tagline, variant: e.mascot, ...c });
   }
 }
 

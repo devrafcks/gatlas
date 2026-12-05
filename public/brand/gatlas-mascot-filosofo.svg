@@ -2,30 +2,30 @@
   
   
   <g>
-    <path d="M88 106 C 106 104, 110 86, 98 80" fill="none" stroke="#6E7972" stroke-width="7" stroke-linecap="round"/>
+    <path d="M88 106 C 106 104, 110 86, 98 80" fill="none" stroke="#66708F" stroke-width="7" stroke-linecap="round"/>
     
-    <path d="M30 112 C 27 91, 37 70, 60 68 C 83 70, 93 91, 90 112 Z" fill="#6E7972" />
-    <ellipse cx="60" cy="97" rx="14" ry="13" fill="#8A948D"/>
-    <ellipse cx="49" cy="111" rx="7.5" ry="4" fill="#8A948D" />
-    <ellipse cx="71" cy="111" rx="7.5" ry="4" fill="#8A948D" />
-    <path d="M37.5 41 L35.5 17.5 L54 32 Z" fill="#6E7972" stroke="#6E7972" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M82.5 41 L84.5 17.5 L66 32 Z" fill="#6E7972" stroke="#6E7972" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M40.5 34.5 L39.8 24.5 L48.5 31.5 Z" fill="#B9A57A"/>
-    <path d="M79.5 34.5 L80.2 24.5 L71.5 31.5 Z" fill="#B9A57A"/>
-    <ellipse cx="60" cy="52" rx="26.5" ry="23" fill="#6E7972" />
-    <g><circle cx="50" cy="52" r="6.6" fill="#F5F0E4"/><circle cx="70" cy="52" r="6.6" fill="#F5F0E4"/><circle cx="50.8" cy="52.6" r="3.3" fill="#202D28"/>
-      <circle cx="70.8" cy="52.6" r="3.3" fill="#202D28"/>
-      <circle cx="52.4" cy="51.3" r="1.1" fill="#FFFCF4"/>
-      <circle cx="72.39999999999999" cy="51.3" r="1.1" fill="#FFFCF4"/></g>
-    <path d="M57.4 59.6 L62.6 59.6 L60 62.8 Z" fill="#C9AE6E" stroke="#C9AE6E" stroke-width="1" stroke-linejoin="round"/>
-    <path d="M60 63 Q57.5 66.4 54.8 64.8 M60 63 Q62.5 66.4 65.2 64.8" fill="none" stroke="#F5F0E4" stroke-width="1.4" stroke-linecap="round"/>
-    <g stroke="#F5F0E4" stroke-width="1.1" stroke-linecap="round" opacity="0.7">
+    <path d="M30 112 C 27 91, 37 70, 60 68 C 83 70, 93 91, 90 112 Z" fill="#66708F" />
+    <ellipse cx="60" cy="97" rx="14" ry="13" fill="#8891AD"/>
+    <ellipse cx="49" cy="111" rx="7.5" ry="4" fill="#8891AD" />
+    <ellipse cx="71" cy="111" rx="7.5" ry="4" fill="#8891AD" />
+    <path d="M37.5 41 L35.5 17.5 L54 32 Z" fill="#66708F" stroke="#66708F" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M82.5 41 L84.5 17.5 L66 32 Z" fill="#66708F" stroke="#66708F" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M40.5 34.5 L39.8 24.5 L48.5 31.5 Z" fill="#E3A86B"/>
+    <path d="M79.5 34.5 L80.2 24.5 L71.5 31.5 Z" fill="#E3A86B"/>
+    <ellipse cx="60" cy="52" rx="26.5" ry="23" fill="#66708F" />
+    <g><circle cx="50" cy="52" r="6.6" fill="#F4F6FB"/><circle cx="70" cy="52" r="6.6" fill="#F4F6FB"/><circle cx="50.8" cy="52.6" r="3.3" fill="#08122F"/>
+      <circle cx="70.8" cy="52.6" r="3.3" fill="#08122F"/>
+      <circle cx="52.4" cy="51.3" r="1.1" fill="#FFFFFF"/>
+      <circle cx="72.39999999999999" cy="51.3" r="1.1" fill="#FFFFFF"/></g>
+    <path d="M57.4 59.6 L62.6 59.6 L60 62.8 Z" fill="#FFB547" stroke="#FFB547" stroke-width="1" stroke-linejoin="round"/>
+    <path d="M60 63 Q57.5 66.4 54.8 64.8 M60 63 Q62.5 66.4 65.2 64.8" fill="none" stroke="#F4F6FB" stroke-width="1.4" stroke-linecap="round"/>
+    <g stroke="#F4F6FB" stroke-width="1.1" stroke-linecap="round" opacity="0.7">
       <path d="M44 61.5 L30 59"/><path d="M44 64.5 L31 66.5"/><path d="M76 61.5 L90 59"/><path d="M76 64.5 L89 66.5"/>
     </g>
-    <g transform="translate(60 99)"><path d="M0 -6 C -8 -10, -18 -10, -24 -7 L -24 8 C -18 5, -8 5, 0 9 Z" fill="#FFFCF4" stroke="#A48A50" stroke-width="1.2"/>
-        <path d="M0 -6 C 8 -10, 18 -10, 24 -7 L 24 8 C 18 5, 8 5, 0 9 Z" fill="#FFFCF4" stroke="#A48A50" stroke-width="1.2"/>
-        <path d="M-19 -3 H-5 M-19 1 H-5 M5 -3 H19 M5 1 H19" stroke="#A48A50" stroke-width="0.9"/></g>
-        <g fill="#C9AE6E"><circle cx="92" cy="26" r="2.2"/><circle cx="98" cy="18" r="3.2"/><circle cx="106" cy="8" r="4.4"/></g>
+    <g transform="translate(60 99)"><path d="M0 -6 C -8 -10, -18 -10, -24 -7 L -24 8 C -18 5, -8 5, 0 9 Z" fill="#FFFFFF" stroke="#F07A1E" stroke-width="1.2"/>
+        <path d="M0 -6 C 8 -10, 18 -10, 24 -7 L 24 8 C 18 5, 8 5, 0 9 Z" fill="#FFFFFF" stroke="#F07A1E" stroke-width="1.2"/>
+        <path d="M-19 -3 H-5 M-19 1 H-5 M5 -3 H19 M5 1 H19" stroke="#F07A1E" stroke-width="0.9"/></g>
+        <g fill="#FFB547"><circle cx="92" cy="26" r="2.2"/><circle cx="98" cy="18" r="3.2"/><circle cx="106" cy="8" r="4.4"/></g>
   </g>
   
   </svg>
