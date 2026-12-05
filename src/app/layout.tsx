@@ -4,13 +4,15 @@ import { Archivo, Geist_Mono } from "next/font/google";
 import { Providers } from "@/components/providers";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
+import { ScrollReset } from "@/components/layout/scroll-reset";
 import { JsonLd } from "@/components/json-ld";
 import { SITE, absoluteUrl } from "@/lib/site";
 import "./globals.css";
 
 const archivo = Archivo({
   variable: "--font-archivo",
-  subsets: ["latin", "latin-ext"],
+  // Portuguese needs only the latin subset (á, ç, ã, õ...); latin-ext was a second ~85 KB preload.
+  subsets: ["latin"],
   axes: ["wdth"],
   display: "swap",
 });
@@ -19,6 +21,8 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
   display: "swap",
+  // Only measurements use it, below the fold: load on demand, not as a preload.
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -86,6 +90,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             Pular para o conteúdo
           </a>
           <Providers>
+            <ScrollReset />
             <SiteHeader />
             <main id="conteudo" className="flex-1">
               {children}
@@ -107,6 +112,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 url: SITE.url,
                 logo: absoluteUrl("/brand/gatlas-mark.png"),
                 sameAs: [SITE.repo],
+                parentOrganization: { "@type": "Organization", name: SITE.lab },
               },
             }}
           />
