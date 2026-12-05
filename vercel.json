@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/atlas/universo/gatelite",
+      "destination": "/atlas/universo/orbita/",
+      "permanent": true
+    },
+    {
+      "source": "/atlas/universo/gatelite/",
+      "destination": "/atlas/universo/orbita/",
+      "permanent": true
+    }
+  ]
+}

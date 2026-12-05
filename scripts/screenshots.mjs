@@ -20,7 +20,7 @@ const SHOTS = [
   { name: "antipoda", path: "/atlas/planeta/antipoda/", wait: 4000 },
   { name: "pulso", path: "/atlas/planeta/pulso/", wait: 5000 },
   { name: "mesmo-ceu", path: "/atlas/universo/mesmo-ceu/?data=1969-07-20&hora=22:00", wait: 3000 },
-  { name: "gatelite", path: "/atlas/universo/gatelite/", wait: 6000 },
+  { name: "orbita", path: "/atlas/universo/orbita/", wait: 6000 },
   { name: "rodape", path: "/sobre/", footer: true, wait: 1500 },
   { name: "mobile", path: "/", mobile: true, wait: 2500 },
 ];

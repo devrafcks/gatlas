@@ -19,14 +19,14 @@ Todas as fontes abaixo foram verificadas com requisições do navegador (CORS) d
 | Radio Browser | Frequência | API direta, espelhos `de1`, `fi1`, `de2` | dados de domínio público |
 | Internet Archive Advanced Search (Newspapers) | Ontem | API direta | direitos por item |
 | World Bank Indicators v2 | Enquanto Isso | API direta | CC BY 4.0 |
-| TLE API (espelho do CelesTrak) e CelesTrak | Gatélite | API direta, com alternativa | uso público com atribuição |
-| NASA GIBS Worldview Snapshots | Gatélite | imagem direta | domínio público |
-| NASA EONET v3 | Gatélite | API direta | domínio público |
+| TLE API (espelho do CelesTrak) e CelesTrak | Órbita | API direta, com alternativa | uso público com atribuição |
+| NASA GIBS Worldview Snapshots | Órbita | imagem direta | domínio público |
+| NASA EONET v3 | Órbita | API direta | domínio público |
 
 ## Decisões e substituições
 
 - **Library of Congress (Chronicling America) → Internet Archive Newspapers.** A API da LoC passou a responder com desafio do Cloudflare (HTTP 403) para clientes sem navegador completo, o que inviabiliza consultas de um site estático. A coleção Newspapers do Internet Archive tem busca por data exata, fac-símile incorporável e títulos de vários países.
-- **CelesTrak.** Teve tempo de resposta instável durante os testes. O Gatélite usa primeiro o espelho `tle.ivanstanojevic.me` e cai para o CelesTrak.
+- **CelesTrak.** Teve tempo de resposta instável durante os testes. A Órbita usa primeiro o espelho `tle.ivanstanojevic.me` e cai para o CelesTrak.
 - **Domínio Internet retirado.** A expedição Internet Perdida (Wayback Machine) saiu do atlas por decisão de produto; o atlas tem cinco domínios e quinze expedições.
 - **Fronteiras.** Não existe uma API aberta de fronteiras históricas com CORS e boa cobertura. As entidades são recompostas a partir das formas atuais do Natural Earth em `src/features/fronteiras/data.ts`, cada uma com período e artigo de referência. Fronteiras internas desaparecidas (duas Alemanhas, dois Iêmens, dois Vietnãs) são marcadas como "país dividido".
 

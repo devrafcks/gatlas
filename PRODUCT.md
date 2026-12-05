@@ -35,11 +35,11 @@ Um atlas, não um dashboard. Cada página é uma expedição com narrativa, mét
 
 ## Operating Context
 
-Cinco domínios permanentes, quinze expedições (catorze do guia + Gatélite). O domínio Internet e a expedição Internet Perdida foram retirados por decisão de produto em dezembro de 2026:
+Cinco domínios permanentes, quinze expedições (catorze do guia + Órbita). O domínio Internet e a expedição Internet Perdida foram retirados por decisão de produto em dezembro de 2026:
 
 | Domínio | Pergunta | Expedições |
 |---|---|---|
-| Universo | O que existe além de nós? | Mesmo Céu, Última Luz, Gatélite |
+| Universo | O que existe além de nós? | Mesmo Céu, Última Luz, Órbita |
 | Planeta | A Terra nunca fica parada. | Antípoda, Pulso, Memória Climática, Horizonte |
 | Natureza | Há vida onde você menos espera. | Selvagem |
 | História | O passado deixou pistas. | Vestígio, Fronteiras, Ontem |
@@ -68,7 +68,7 @@ Diário local: expedições visitadas, descobertas salvas, favoritos, progresso 
 - Hero: "O mundo é maior do que a nossa curiosidade consegue alcançar." CTA principal "Começar uma expedição"; secundário "Surpreenda-me".
 - Voz: curiosa, inteligente, gentil, discretamente engraçada; nunca infantiliza. "A fantasia pertence à narrativa; a resposta pertence à evidência." Proibido abrir com "sabia que?".
 - Mascote: gato verde-escuro com órbitas; variantes temáticas (astrônomo, explorador, historiador, naturalista, filósofo) preservam silhueta, olhos e proporção.
-- Gatélite: nome e história preservados — "Antes de cartografar o mundo inteiro, Gatlas começou observando o céu."
+- Órbita: a expedição que traz para o atlas um pedaço do Gatélite (gatelite.vercel.app), o observatório onde o projeto começou e que hoje é uma marca própria. A história fica preservada — "Antes de cartografar o mundo inteiro, Gatlas começou observando o céu." — e a home e o rodapé apontam para o Gatélite.
 - Referência de layout dada pelo autor: shot "SensiSkin – AI-Powered Skincare Website" (Dribbble) e composições editoriais com cards flutuantes.
 
 ## Evidence on Hand

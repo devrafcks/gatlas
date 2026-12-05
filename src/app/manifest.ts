@@ -23,7 +23,7 @@ export default function manifest(): MetadataRoute.Manifest {
     shortcuts: [
       { name: "Explorar expedições", url: "/explorar/" },
       { name: "Diário", url: "/diario/" },
-      { name: "Gatélite", url: "/atlas/universo/gatelite/" },
+      { name: "Órbita", url: "/atlas/universo/orbita/" },
     ],
   };
 }

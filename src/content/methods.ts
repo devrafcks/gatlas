@@ -168,7 +168,7 @@ export const METHODS: Record<string, { method: string[]; limits: string[] }> = {
       "Contadores de dias e de ciclos lunares são cálculos, não dados observados.",
     ],
   },
-  gatelite: {
+  orbita: {
     method: [
       "Satélites: elementos orbitais (TLE) recentes do CelesTrak são propagados no navegador com o modelo SGP4, que estima posição e altitude para o instante atual.",
       "Terra: imagens MODIS do satélite Terra servidas pelo NASA GIBS para a mesma região em duas datas.",

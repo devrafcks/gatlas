@@ -57,6 +57,18 @@ async function loadTle(id: number, signal: AbortSignal): Promise<Tle> {
   }
 }
 
+/**
+ * The TLE mirror answers 508 when a dozen requests land at once, so ask a few
+ * at a time instead of all twelve together.
+ */
+async function settleInBatches<T>(jobs: (() => Promise<T>)[], size: number) {
+  const out: PromiseSettledResult<T>[] = [];
+  for (let i = 0; i < jobs.length; i += size) {
+    out.push(...(await Promise.allSettled(jobs.slice(i, i + size).map((job) => job()))));
+  }
+  return out;
+}
+
 function position(satrec: SatRec, date: Date) {
   const pv = propagate(satrec, date);
   if (!pv || typeof pv.position === "boolean") return null;
@@ -88,7 +100,7 @@ export function SatellitesSection() {
     const ctrl = new AbortController();
     const run = async () => {
       setStatus("loading");
-      const settled = await Promise.allSettled(SATELLITES.map((s) => loadTle(s.id, ctrl.signal)));
+      const settled = await settleInBatches(SATELLITES.map((s) => () => loadTle(s.id, ctrl.signal)), 4);
       if (ctrl.signal.aborted) return;
       const ok = settled.flatMap((r) => (r.status === "fulfilled" ? [r.value] : []));
       setTles(ok);
@@ -206,7 +218,7 @@ export function SatellitesSection() {
           <ResultMeta source="CelesTrak via TLE API · SGP4 (satellite.js)" fetchedAt={fetchedAt} />
           {sel && (
             <ResultActions
-              expedition="gatelite"
+              expedition="orbita"
               saveTitle={`${sel.name} sobre ${formatLatLon(sel.latitude, sel.longitude, 1)}`}
               saveDetail={`${Math.round(sel.altitude)} km de altitude em ${now.toLocaleString("pt-BR")}`}
               card={{

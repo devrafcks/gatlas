@@ -7,7 +7,7 @@ import { SatellitesSection } from "./satellites";
 import { EarthSection, REGIONS, daysAgo, type Region } from "./earth";
 import { EventsSection } from "./events";
 
-export default function GateliteTool() {
+export default function OrbitaTool() {
   const [tab, setTab] = useState("satelites");
   const [region, setRegion] = useState<Region>(REGIONS[0]);
   const [dateB, setDateB] = useState(() => daysAgo(3));

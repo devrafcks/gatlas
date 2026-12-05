@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Suspense, createElement } from "react";
+import { Suspense } from "react";
 import { EXPEDITIONS, expeditionHref, getExpedition } from "@/content/expeditions";
 import { THEME_BY_SLUG } from "@/content/themes";
 import { ExpeditionShell } from "@/components/expedition/expedition-shell";
-import { TOOLS } from "@/features/registry";
+import { ExpeditionTool } from "@/features/registry";
 import { socialMeta } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -31,12 +31,11 @@ export async function generateMetadata({ params }: PageProps<"/atlas/[tema]/[exp
 export default async function ExpeditionPage({ params }: PageProps<"/atlas/[tema]/[expedicao]">) {
   const { tema, expedicao } = await params;
   const e = getExpedition(tema, expedicao);
-  const Tool = e && TOOLS[e.slug];
-  if (!e || !Tool) notFound();
+  if (!e) notFound();
   return (
     <ExpeditionShell expedition={e}>
       <Suspense fallback={<div className="min-h-[24rem] animate-pulse rounded-3xl bg-muted/50" aria-hidden />}>
-        {createElement(Tool)}
+        <ExpeditionTool slug={e.slug} />
       </Suspense>
     </ExpeditionShell>
   );

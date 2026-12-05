@@ -131,7 +131,7 @@ export function EarthSection({ region, setRegion, dateB, setDateB }: { region: R
             Abrir no NASA Worldview <ExternalLink className="size-3.5" aria-hidden />
           </a>
           <ResultActions
-            expedition="gatelite"
+            expedition="orbita"
             saveTitle={`${region.name}: ${dateA} e ${dateB}`}
             saveDetail="Comparação de imagens MODIS Terra"
             card={{ title: region.name, lines: [`Vista de cima em ${formatDateLong(dateA)} e ${formatDateLong(dateB)}`], source: "NASA GIBS" }}

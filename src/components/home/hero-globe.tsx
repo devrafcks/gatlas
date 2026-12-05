@@ -22,7 +22,7 @@ const graticule = geoGraticule10();
 
 /** Route order: a dotted itinerary that visits every expedition once. */
 const ROUTE = [
-  "antes-de-mim", "selvagem", "memoria-climatica", "antipoda", "xara", "gatelite",
+  "antes-de-mim", "selvagem", "memoria-climatica", "antipoda", "xara", "orbita",
   "ontem", "frequencia", "vestigio", "fronteiras", "enquanto-isso", "horizonte", "pulso", "ultima-luz", "mesmo-ceu",
 ];
 

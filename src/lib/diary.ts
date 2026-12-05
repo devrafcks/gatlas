@@ -28,6 +28,23 @@ export interface DiaryState {
 const KEY = "gatlas:diario";
 const EMPTY: DiaryState = { version: 1, visited: {}, favorites: [], discoveries: [], radioHistory: false };
 
+/** Expeditions that changed slug: old diaries keep their visits and saves. */
+const RENAMED: Record<string, string> = { gatelite: "orbita" };
+const rename = (slug: string) => RENAMED[slug] ?? slug;
+
+function migrate(state: DiaryState): DiaryState {
+  return {
+    ...state,
+    visited: Object.fromEntries(Object.entries(state.visited ?? {}).map(([k, v]) => [rename(k), v])),
+    favorites: [...new Set((state.favorites ?? []).map(rename))],
+    discoveries: (state.discoveries ?? []).map((d) => ({
+      ...d,
+      expedition: rename(d.expedition),
+      href: d.href?.replace("/atlas/universo/gatelite/", "/atlas/universo/orbita/"),
+    })),
+  };
+}
+
 let cache: DiaryState | null = null;
 const listeners = new Set<() => void>();
 
@@ -36,7 +53,7 @@ function read(): DiaryState {
   if (typeof window === "undefined") return EMPTY;
   try {
     const raw = window.localStorage.getItem(KEY);
-    cache = raw ? { ...EMPTY, ...(JSON.parse(raw) as DiaryState) } : EMPTY;
+    cache = raw ? migrate({ ...EMPTY, ...(JSON.parse(raw) as DiaryState) }) : EMPTY;
   } catch {
     cache = EMPTY;
   }
@@ -104,13 +121,15 @@ export const diary = {
     if (!parsed || typeof parsed !== "object" || parsed.version !== 1) {
       throw new Error("Arquivo de diário inválido.");
     }
-    write({
-      ...EMPTY,
-      visited: parsed.visited ?? {},
-      favorites: Array.isArray(parsed.favorites) ? parsed.favorites : [],
-      discoveries: Array.isArray(parsed.discoveries) ? parsed.discoveries : [],
-      radioHistory: Boolean(parsed.radioHistory),
-    });
+    write(
+      migrate({
+        ...EMPTY,
+        visited: parsed.visited ?? {},
+        favorites: Array.isArray(parsed.favorites) ? parsed.favorites : [],
+        discoveries: Array.isArray(parsed.discoveries) ? parsed.discoveries : [],
+        radioHistory: Boolean(parsed.radioHistory),
+      }),
+    );
   },
   clear() {
     write(EMPTY);

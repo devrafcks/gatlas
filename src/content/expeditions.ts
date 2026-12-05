@@ -293,7 +293,7 @@ export const EXPEDITIONS: Expedition[] = [
       OPEN_METEO_GEOCODING,
     ],
     parameters: ["data", "hora", "lugar"],
-    related: ["ultima-luz", "antes-de-mim", "gatelite"],
+    related: ["ultima-luz", "antes-de-mim", "orbita"],
     keywords: ["carta celeste", "estrelas", "constelações", "céu", "pôster", "planetas"],
     pin: [-17.9, 28.75],
   },
@@ -381,10 +381,10 @@ export const EXPEDITIONS: Expedition[] = [
   },
   {
     id: 15,
-    slug: "gatelite",
+    slug: "orbita",
     theme: "universo",
-    title: "Gatélite",
-    tagline: "O observatório onde tudo começou.",
+    title: "Órbita",
+    tagline: "O que está passando sobre nós agora.",
     summary:
       "Satélites calculados a partir de elementos orbitais públicos, imagens da Terra em duas datas e eventos naturais em curso.",
     quote: "Antes de cartografar o mundo inteiro, Gatlas começou observando o céu.",
@@ -413,7 +413,7 @@ export const EXPEDITIONS: Expedition[] = [
     ],
     parameters: ["grupo de satélites", "região", "datas", "categoria"],
     related: ["mesmo-ceu", "ultima-luz", "pulso"],
-    keywords: ["satélites", "iss", "órbita", "nasa", "imagens de satélite", "eventos naturais"],
+    keywords: ["satélites", "iss", "órbita", "nasa", "imagens de satélite", "eventos naturais", "gatélite"],
     pin: [-80.6, 28.5],
   },
 ];
