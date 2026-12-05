@@ -21,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...THEMES.map((t) => page(`/atlas/${t.slug}/`, 0.8, "monthly", `/og/tema-${t.slug}.png`)),
     ...EXPEDITIONS.map((e) => page(expeditionHref(e), 0.85, e.freshness === "tempo-real" || e.freshness === "diaria" ? "daily" : "monthly", `/og/${e.slug}.png`)),
     page("/sobre/", 0.5, "yearly"),
+    page("/gatolab/", 0.5, "monthly", "/og/gatolab.png"),
     page("/fontes/", 0.6, "monthly"),
     page("/privacidade/", 0.3, "yearly"),
   ];

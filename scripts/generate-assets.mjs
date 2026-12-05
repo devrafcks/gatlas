@@ -157,6 +157,14 @@ if (!only || only === "og") {
     ink: "#2554d0",
     deep: "#071763",
   });
+  await og(page, "gatolab", {
+    label: "Gatélite · Gatlas · Gatoterra",
+    title: "Gatolab",
+    tagline: "Um universo de ciência aberta, criado para pessoas curiosas.",
+    variant: "naturalista",
+    ink: "#2c7a3a",
+    deep: "#071763",
+  });
   for (const t of THEMES) {
     const c = SKY[t.slug];
     const n = EXPEDITIONS.filter((e) => e.theme === t.slug).length;

@@ -9,6 +9,10 @@ export const SITE = {
   locale: "pt_BR",
   repo: "https://github.com/devrafcks/gatlas",
   author: "devrafcks",
+  /** Gatolab: the family of cat-led projects (Gatélite, Gatlas and Gatoterra); see content/gatolab.ts. */
+  lab: "Gatolab",
+  /** Gatélite: the observatory Gatlas grew out of, now its own Gatolab project. */
+  gatelite: { url: "https://gatelite.vercel.app" },
 } as const;
 
 export function absoluteUrl(path = "/") {

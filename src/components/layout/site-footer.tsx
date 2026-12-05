@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { THEMES } from "@/content/themes";
+import { GATOLAB } from "@/content/gatolab";
 import { SITE } from "@/lib/site";
 import { GazeCat } from "./gaze-cat";
 import { MistWordmark } from "./mist-wordmark";
@@ -17,7 +18,7 @@ const LEFT: FooterColumn[] = [
     links: [
       { href: "/explorar/", label: "Todas as expedições" },
       { href: "/diario/", label: "Diário local" },
-      { href: "/atlas/universo/gatelite/", label: "Gatélite" },
+      { href: "/atlas/universo/orbita/", label: "Órbita" },
     ],
   },
 ];
@@ -27,6 +28,7 @@ const RIGHT: FooterColumn[] = [
     title: "Projeto",
     links: [
       { href: "/sobre/", label: "Sobre" },
+      { href: GATOLAB.path, label: "Gatolab" },
       { href: "/fontes/", label: "Fontes e licenças" },
       { href: "/privacidade/", label: "Privacidade" },
     ],
@@ -74,6 +76,55 @@ function Columns({ columns, label, className }: { columns: FooterColumn[]; label
 }
 
 /**
+ * "Parte do Gatolab": the three sibling projects, each with its verb, and the
+ * lab's promise, with a way into the page that explains the lab.
+ */
+function LabStrip() {
+  const pill =
+    "inline-flex h-11 items-center gap-2 rounded-full border border-white/25 px-4 text-white transition-colors hover:bg-white/15 focus-visible:bg-white/15";
+  return (
+    <section
+      aria-labelledby="gatolab-rodape"
+      className="col-span-2 flex flex-col items-center gap-5 rounded-[1.4rem] border border-white/20 bg-white/[0.08] px-5 py-5 text-center sm:px-7 lg:col-span-3 lg:flex-row lg:justify-between lg:gap-8 lg:text-left"
+    >
+      <div className="shrink-0">
+        <h3 id="gatolab-rodape" className="text-sm text-white/90">
+          Parte do <strong className="font-display text-lg font-extrabold text-[#fff6e0] font-condensed">{GATOLAB.name}</strong>
+        </h3>
+        <p className="mt-1 max-w-[19rem] text-sm leading-snug text-white/90">{GATOLAB.tagline}</p>
+      </div>
+      <ul className="flex flex-wrap justify-center gap-2 sm:gap-3">
+        {GATOLAB.projects.map((p) => {
+          const body = (
+            <>
+              <span className="font-display text-lg leading-none font-extrabold font-condensed">{p.name}</span>
+              <span className="text-xs font-semibold tracking-[0.08em] text-white/90 uppercase">{p.verb}</span>
+              {p.internal ? null : <ArrowUpRight className="size-3.5 text-white/90" aria-hidden />}
+            </>
+          );
+          return (
+            <li key={p.slug}>
+              {p.internal ? (
+                <Link href={p.url} className={`${pill} bg-white/10`}>
+                  {body}
+                </Link>
+              ) : (
+                <a href={p.url} target="_blank" rel="noopener noreferrer" className={pill}>
+                  {body}
+                </a>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+      <Link href={GATOLAB.path} className={`${linkClass} shrink-0 text-sm font-semibold whitespace-nowrap text-[#fff6e0]`}>
+        Conhecer o Gatolab <ArrowRight className="inline size-3.5 align-[-0.1em]" aria-hidden />
+      </Link>
+    </section>
+  );
+}
+
+/**
  * The site footer: a blue sky panel with the link columns either side of a
  * wordmark that turns to mist, and a giant Gatlas rising from the bottom edge
  * whose eyes follow the pointer. The way back into the atlas sits on its belly.
@@ -82,7 +133,7 @@ export function SiteFooter() {
   return (
     <footer className="footer-sky relative isolate mx-2 mt-3 mb-2 overflow-hidden rounded-[1.75rem] text-white sm:mx-3.5 sm:mb-3.5 sm:rounded-[2.25rem]">
       <div className="mx-auto grid max-w-[90rem] grid-cols-2 gap-x-6 gap-y-10 px-6 pt-12 sm:px-10 sm:pt-14 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:items-start">
-        <div className="col-span-2 flex justify-center lg:col-span-1 lg:col-start-2 lg:row-start-1">
+        <div className="col-span-2 flex flex-col items-center gap-3 lg:col-span-1 lg:col-start-2 lg:row-start-1">
           <MistWordmark className="-mt-3 rounded-xl px-3 font-display text-[clamp(3.6rem,8vw,8rem)] leading-none font-black tracking-[-0.045em] text-white outline-offset-4 font-condensed" />
         </div>
         <Columns
@@ -95,11 +146,11 @@ export function SiteFooter() {
           label="Projeto"
           className="col-span-2 grid grid-cols-2 gap-6 sm:flex sm:gap-10 lg:col-span-1 lg:col-start-3 lg:row-start-1 lg:justify-self-end"
         />
+        <LabStrip />
       </div>
 
       <div className="mx-auto flex max-w-[90rem] flex-col gap-1 px-6 pt-10 text-sm text-white sm:flex-row sm:justify-between sm:px-10 lg:pointer-events-none lg:absolute lg:inset-x-0 lg:bottom-0 lg:z-10 lg:max-w-none lg:pt-0 lg:pr-28 lg:pb-6">
         <p className="max-w-[16rem]">Dados pertencem às fontes citadas em cada expedição.</p>
-        <p className="tabular">Edição 01 · dezembro de 2026</p>
       </div>
 
       <div className="mt-6 sm:-mt-4 lg:-mt-16">

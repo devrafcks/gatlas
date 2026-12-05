@@ -6,6 +6,8 @@
 
 <p><strong>Um pequeno explorador em um mundo infinito.</strong></p>
 
+<p>Parte do <a href="https://gatlas-explorer.vercel.app/gatolab/"><strong>Gatolab</strong></a>: <a href="https://gatelite.vercel.app">Gatélite</a> observa, Gatlas descobre, <a href="https://gatoterra.vercel.app">Gatoterra</a> preserva.</p>
+
 <p>Atlas interativo de curiosidades com dados reais: o céu de qualquer data, terremotos agora, o outro lado da Terra, a geografia do seu nome e mais 11 expedições, guiadas por um gato cartógrafo.</p>
 
 <p>
@@ -46,7 +48,7 @@ Gatlas transforma dados públicos sobre o céu, a Terra, a vida e a memória hum
 | 12 | Horizonte | Planeta | Até onde seus olhos conseguem alcançar | Open-Meteo Elevation |
 | 13 | Ontem | História | O jornal de outro século | Internet Archive Newspapers |
 | 14 | Enquanto Isso | Humanidade | Quanto o mundo mudou durante sua vida | Banco Mundial |
-| 15 | Gatélite | Universo | O observatório onde tudo começou | CelesTrak, NASA GIBS, NASA EONET |
+| 15 | Órbita | Universo | O que está passando sobre nós agora | CelesTrak, NASA GIBS, NASA EONET |
 
 ## Principais recursos
 
@@ -170,7 +172,7 @@ Sugestões de expedições, correções de dados e melhorias de acessibilidade s
     <td><img src="docs/screenshots/mesmo-ceu.png" alt="Expedição Mesmo Céu com a carta celeste de 20 de julho de 1969" /></td>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/gatelite.png" alt="Gatélite com satélites em tempo real" /></td>
+    <td><img src="docs/screenshots/orbita.png" alt="Órbita com satélites em tempo real" /></td>
     <td align="center"><img src="docs/screenshots/mobile.png" alt="Página inicial no celular" width="320" /></td>
   </tr>
 </table>
