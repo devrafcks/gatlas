@@ -5,7 +5,9 @@ export const dynamic = "force-static";
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: [{ userAgent: "*", allow: "/", disallow: ["/diario/"] }],
+    // /diario/ is private to each browser and carries noindex; it is not
+    // disallowed here, since a blocked page never shows crawlers that noindex.
+    rules: [{ userAgent: "*", allow: "/" }],
     sitemap: absoluteUrl("/sitemap.xml"),
     host: SITE.url,
   };

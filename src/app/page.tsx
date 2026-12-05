@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { HeroGlobe } from "@/components/home/hero-globe";
 import { SurpriseButton } from "@/components/home/hero-interactive";
+import { DailyDiscovery } from "@/components/home/daily-discovery";
 import { MomentDiscovery } from "@/components/home/moment-discovery";
 import { AtlasMascot } from "@/components/mascot/atlas-mascot";
 import InkOrbitFeatures from "@/components/ui/ink-orbit-features";
@@ -10,7 +11,7 @@ import { EXPEDITIONS, expeditionHref, formatNumber } from "@/content/expeditions
 import { THEMES } from "@/content/themes";
 import { THEME_STYLE } from "@/components/theme-styles";
 import { JsonLd } from "@/components/json-ld";
-import { absoluteUrl } from "@/lib/site";
+import { absoluteUrl, SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import type { ThemeSlug } from "@/content/types";
 
@@ -141,7 +142,11 @@ export default function HomePage() {
       </section>
 
       <div className="sheet relative z-20 -mt-10 pt-16 pb-6 sm:pt-24">
-        <section aria-labelledby="dominios" className="mx-auto max-w-[84rem] px-4 sm:px-8">
+        <section aria-labelledby="descoberta" className="mx-auto max-w-[84rem] px-3 sm:px-6">
+          <DailyDiscovery />
+        </section>
+
+        <section aria-labelledby="dominios" className="mx-auto mt-24 max-w-[84rem] px-4 sm:mt-32 sm:px-8">
           <div className="mx-auto max-w-3xl text-center">
             <h2 id="dominios" className="font-display text-[clamp(2.4rem,5.4vw,4.5rem)] leading-[0.92] font-extrabold tracking-[-0.025em] font-condensed">
               Cinco domínios, quinze expedições, nenhuma resposta sem fonte.
@@ -242,22 +247,29 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section aria-labelledby="gatelite" className="mx-auto mt-24 max-w-[84rem] px-3 sm:mt-32 sm:px-6">
+        <section aria-labelledby="origem" className="mx-auto mt-24 max-w-[84rem] px-3 sm:mt-32 sm:px-6">
           <div className="sky-deep relative grid items-center gap-8 overflow-hidden rounded-[1.75rem] px-6 py-10 text-white sm:px-12 sm:py-14 md:grid-cols-[1fr_auto]">
             <div className="relative z-10 max-w-2xl">
-              <h2 id="gatelite" className="font-display text-[clamp(2.1rem,4.2vw,3.5rem)] leading-[0.92] font-extrabold tracking-[-0.025em] font-condensed">
+              <h2 id="origem" className="font-display text-[clamp(2.1rem,4.2vw,3.5rem)] leading-[0.92] font-extrabold tracking-[-0.025em] font-condensed">
                 Antes de cartografar o mundo inteiro, Gatlas começou observando o céu.
               </h2>
               <p className="mt-4 max-w-xl leading-relaxed text-white/85">
-                O Gatélite é o observatório original do projeto: satélites calculados a partir de elementos orbitais, a Terra vista
-                do espaço em duas datas e eventos naturais em curso.
+                O Gatélite foi o observatório onde o projeto nasceu e hoje segue como marca própria. A expedição Órbita traz um pedaço dele
+                para o atlas: satélites calculados a partir de elementos orbitais, a Terra vista do espaço em duas datas e eventos naturais em
+                curso.
               </p>
-              <Link href="/atlas/universo/gatelite/" className="btn-sun mt-8">
-                Abrir o Gatélite
-                <span className="btn-sun-dot">
-                  <ArrowRight className="size-4" aria-hidden />
-                </span>
-              </Link>
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <Link href="/atlas/universo/orbita/" className="btn-sun">
+                  Abrir a Órbita
+                  <span className="btn-sun-dot">
+                    <ArrowRight className="size-4" aria-hidden />
+                  </span>
+                </Link>
+                <a href={SITE.gatelite.url} target="_blank" rel="noopener noreferrer" className="btn-pill on-sky">
+                  Conhecer o Gatélite
+                  <ArrowUpRight className="size-4" aria-hidden />
+                </a>
+              </div>
             </div>
             <AtlasMascot variant="astronomo" outline className="relative z-10 mx-auto size-44 sm:size-56" />
           </div>
