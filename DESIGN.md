@@ -12,7 +12,7 @@ Fonte da verdade: `src/app/globals.css` (tokens), `src/components/theme-styles.t
 4. **Movimento com propósito.** Piscar e respirar do mascote, giro do globo até a expedição em foco, carimbo de descoberta. Tudo desliga com `prefers-reduced-motion`.
 5. **Acessível por padrão.** WCAG 2.2 AA, tabela equivalente para cada mapa ou gráfico, estados anunciados por `aria-live`, foco visível em dourado.
 
-## Cor
+## Cor (Colors)
 
 ### Base (guia de produto)
 
@@ -44,7 +44,7 @@ Fonte da verdade: `src/app/globals.css` (tokens), `src/components/theme-styles.t
 
 Uso: `bg-<dominio>-field` para cabeçalhos de expedição e blocos do mosaico; `text-<dominio>` para rótulos, ícones e pinos; `border-<dominio>/30` para contornos. As classes literais ficam em `THEME_STYLE` para o Tailwind encontrá-las no build.
 
-## Tipografia
+## Tipografia (Typography)
 
 - **Roboto Flex** (`--font-sans`, `--font-display`) com eixos `opsz`, `wdth`, `GRAD` e `XTRA`, carregada por `next/font/google`.
 - Títulos `h1–h3`: `wdth 88`, `letter-spacing -0.025em`, `text-wrap: balance`.
@@ -73,21 +73,21 @@ Uso: `bg-<dominio>-field` para cabeçalhos de expedição e blocos do mosaico; `
 
 Curvas: `--ease-out-expo` e `--ease-out-quart`. A interação assinatura é o globo do hero, que gira até o pino da expedição em foco no hover, no foco por teclado ou no "Surpreenda-me".
 
-## Componentes
+## Componentes (Components)
 
 | Peça | Arquivo | Função |
 | --- | --- | --- |
-| `ExpeditionShell` | `components/expedition/expedition-shell.tsx` | Cabeçalho no campo do domínio, mascote com fala, ferramenta, método, limites, fontes, relacionadas |
-| `Panel`, `Field` | `components/expedition/tool-layout.tsx` | Moldura e campos de cada ferramenta |
-| `DataState` | `components/expedition/data-state.tsx` | Estados `idle / loading / success / empty / error` com o mascote no humor certo |
-| `Insight`, `InsightGrid`, `Caveat`, `ResultMeta` | `components/expedition/insight.tsx` | Padrão fato, significado, limite |
-| `WorldMap`, `RadarMap` | `components/expedition/` | Mapas d3-geo sobre Natural Earth |
-| `charts.tsx` | `components/expedition/charts.tsx` | Gráficos de linha e barra em SVG |
-| `AccessibleDataTable` | `components/expedition/data-table.tsx` | Tabela equivalente para leitores de tela |
-| `ResultActions` | `components/expedition/share.tsx` | Link compartilhável e cartão PNG desenhado em `canvas` |
-| `DiscoveryStamp` | `components/expedition/discovery-stamp.tsx` | Carimbo de descoberta registrado no diário |
-| `HeroGlobe` | `components/home/hero-globe.tsx` | Globo ortográfico com pinos das 15 expedições |
-| `ui/*` | `components/ui/` | shadcn/ui (estilo base-nova sobre Base UI) |
+| `ExpeditionShell` | `src/components/expedition/expedition-shell.tsx` | Cabeçalho no campo do domínio, mascote com fala, ferramenta, método, limites, fontes, relacionadas |
+| `Panel`, `Field` | `src/components/expedition/tool-layout.tsx` | Moldura e campos de cada ferramenta |
+| `DataState` | `src/components/expedition/data-state.tsx` | Estados `idle / loading / success / empty / error` com o mascote no humor certo |
+| `Insight`, `InsightGrid`, `Caveat`, `ResultMeta` | `src/components/expedition/insight.tsx` | Padrão fato, significado, limite |
+| `WorldMap`, `RadarMap` | `src/components/expedition/` | Mapas d3-geo sobre Natural Earth |
+| `charts.tsx` | `src/components/expedition/charts.tsx` | Gráficos de linha e barra em SVG |
+| `AccessibleDataTable` | `src/components/expedition/data-table.tsx` | Tabela equivalente para leitores de tela |
+| `ResultActions` | `src/components/expedition/share.tsx` | Link compartilhável e cartão PNG desenhado em `canvas` |
+| `DiscoveryStamp` | `src/components/expedition/discovery-stamp.tsx` | Carimbo de descoberta registrado no diário |
+| `HeroGlobe` | `src/components/home/hero-globe.tsx` | Globo ortográfico com pinos das 15 expedições |
+| `ui/*` | `src/components/ui/` | shadcn/ui (estilo base-nova sobre Base UI) |
 
 ## Mascote
 
