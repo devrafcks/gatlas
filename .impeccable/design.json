@@ -1,0 +1,392 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-05T06:08:22.435Z",
+  "title": "Design System: Gatlas",
+  "extensions": {
+    "colorMeta": {
+      "frame": {
+        "role": "neutral",
+        "displayName": "Marinho da moldura",
+        "tonalRamp": [
+          "#02050f",
+          "#040918",
+          "#050c21",
+          "#07102a",
+          "#08122f",
+          "#52596f",
+          "#9ca1af",
+          "#e5e8ee"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Tinta marinho",
+        "tonalRamp": [
+          "#040a1c",
+          "#060f28",
+          "#081333",
+          "#0a183f",
+          "#0b1a45",
+          "#545f7e",
+          "#9ca4b7",
+          "#e5e8f1"
+        ]
+      },
+      "background": {
+        "role": "neutral",
+        "displayName": "Branco da folha"
+      },
+      "muted-foreground": {
+        "role": "neutral",
+        "displayName": "Ardósia secundária"
+      },
+      "pill": {
+        "role": "neutral",
+        "displayName": "Pílula preta"
+      },
+      "gold": {
+        "role": "primary",
+        "displayName": "Laranja do sol",
+        "tonalRamp": [
+          "#3a1a03",
+          "#6e350b",
+          "#a25112",
+          "#d66c1a",
+          "#f07a1e",
+          "#f59f5b",
+          "#f9c498",
+          "#fee9d5"
+        ]
+      },
+      "gold-ink": {
+        "role": "primary",
+        "displayName": "Laranja legível"
+      },
+      "sky-3": {
+        "role": "secondary",
+        "displayName": "Azul royal do céu",
+        "tonalRamp": [
+          "#050c2a",
+          "#0a1f86",
+          "#1240d8",
+          "#2563f5",
+          "#4a85fa",
+          "#6ea6ff",
+          "#9fc5ff",
+          "#cfe3ff"
+        ]
+      },
+      "sun-2": {
+        "role": "primary",
+        "displayName": "Sol da manhã",
+        "tonalRamp": [
+          "#7a2a02",
+          "#f05a05",
+          "#ff7a1a",
+          "#ff9a3c",
+          "#ffbe63",
+          "#ffc35c",
+          "#ffe3a1",
+          "#fff0b8"
+        ]
+      },
+      "universo": {
+        "role": "tertiary",
+        "displayName": "Índigo do Universo",
+        "tonalRamp": [
+          "#12164f",
+          "#1d226f",
+          "#292d90",
+          "#3439b0",
+          "#3a3fc0",
+          "#7175d4",
+          "#a9abe7",
+          "#e0e1fb"
+        ]
+      },
+      "planeta": {
+        "role": "tertiary",
+        "displayName": "Terra do Planeta",
+        "tonalRamp": [
+          "#5a2104",
+          "#772f06",
+          "#943d08",
+          "#b14b0a",
+          "#c0520b",
+          "#d4834e",
+          "#e7b591",
+          "#fbe6d4"
+        ]
+      },
+      "natureza": {
+        "role": "tertiary",
+        "displayName": "Verde da Natureza",
+        "tonalRamp": [
+          "#0d3a19",
+          "#164c22",
+          "#1f5f2c",
+          "#287135",
+          "#2c7a3a",
+          "#66a06f",
+          "#9fc6a4",
+          "#d9ecd8"
+        ]
+      },
+      "historia": {
+        "role": "tertiary",
+        "displayName": "Tijolo da História",
+        "tonalRamp": [
+          "#4f130c",
+          "#6b1e15",
+          "#88281d",
+          "#a43326",
+          "#b2382a",
+          "#c96f64",
+          "#e1a79f",
+          "#f8ded9"
+        ]
+      },
+      "humanidade": {
+        "role": "tertiary",
+        "displayName": "Petróleo da Humanidade",
+        "tonalRamp": [
+          "#06353d",
+          "#074750",
+          "#095864",
+          "#0a6a77",
+          "#0b7381",
+          "#4d9ba5",
+          "#8ec2c9",
+          "#d0eaed"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "H1 da home e dos cabeçalhos de página, branco sobre céu."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "H2 de seção na folha branca."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Títulos de cartão de expedição e bloco de domínio."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Números verdadeiros finos e condensados sobre imagem ou céu."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Leads e texto corrido; prosa longa em .prose-atlas (68ch)."
+      },
+      "label": {
+        "displayName": "Label (mono)",
+        "purpose": "Numeração de expedições, coordenadas, horários, créditos."
+      }
+    },
+    "gradients": [
+      {
+        "name": "sky",
+        "value": "linear-gradient(180deg, var(--sky-0) 0%, var(--sky-1) 22%, var(--sky-2) 46%, var(--sky-3) 64%, var(--sky-4) 84%, var(--sky-5) 100%)",
+        "purpose": "Hero da home, com stars.svg em repeat-x."
+      },
+      {
+        "name": "sky-deep",
+        "value": "linear-gradient(170deg, var(--sky-0) 0%, var(--sky-1) 45%, var(--sky-2) 100%)",
+        "purpose": "Faixas de página; escuro o bastante para texto branco em toda a extensão."
+      },
+      {
+        "name": "domain-sky",
+        "value": "radial-gradient(120% 90% at 85% 110%, color-mix(in oklab, var(--d-ink) 45%, transparent) 0%, transparent 60%), linear-gradient(160deg, var(--d-deep) 0%, color-mix(in oklab, var(--d-deep) 55%, var(--d-ink)) 100%)",
+        "purpose": "Cabeçalhos de domínio e expedição, mini céus dos cartões."
+      },
+      {
+        "name": "footer-sky",
+        "value": "linear-gradient(180deg, #071763 0%, #0d2a92 38%, #1840b4 70%, #2554d0 100%)",
+        "purpose": "Painel do rodapé atrás do gato gigante."
+      },
+      {
+        "name": "sun",
+        "value": "linear-gradient(90deg, #ffe3a1 0%, #ffbe63 55%, #ff9a3c 100%)",
+        "purpose": "Pílula primária."
+      }
+    ],
+    "shadows": [
+      {
+        "name": "sun-lift",
+        "value": "0 2px 6px -2px rgb(8 18 47 / 0.25)",
+        "purpose": "Sob a pílula do sol."
+      },
+      {
+        "name": "card-hover",
+        "value": "0 14px 30px -18px rgb(8 18 47 / 0.35)",
+        "purpose": "Cartão de expedição em hover."
+      },
+      {
+        "name": "header-scrolled",
+        "value": "0 10px 30px -14px rgb(0 0 0 / 0.6)",
+        "purpose": "Pílula do cabeçalho após rolar."
+      },
+      {
+        "name": "sky-text",
+        "value": "text-shadow: 0 2px 24px rgb(5 12 42 / 0.35)",
+        "purpose": "H1 sobre o céu."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Transições de pílulas, cantoneiras, mascote e entradas."
+      },
+      {
+        "name": "ease-out-quart",
+        "value": "cubic-bezier(0.25, 1, 0.5, 1)",
+        "purpose": "Transições secundárias."
+      },
+      {
+        "name": "rise-in",
+        "value": "0.9s ease-out-expo, translateY(14px) + blur(4px) para nada, escalonado em 80ms",
+        "purpose": "Entrada do texto do hero."
+      },
+      {
+        "name": "globe-rise",
+        "value": "1.6s ease-out-expo, translateY(12%) para nada",
+        "purpose": "O globo nasce no horizonte."
+      },
+      {
+        "name": "route-dash",
+        "value": "2.4s linear infinite, stroke-dashoffset -24",
+        "purpose": "Rota pontilhada entre pinos."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation/transition 0.01ms",
+        "purpose": "Tudo desliga com prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Pílula do sol",
+      "kind": "button",
+      "refersTo": "button-sun",
+      "description": "A única ação primária por vista: degradê de nascer do sol com tampa circular e seta.",
+      "html": "<a class=\"ds-btn-sun\" href=\"#\">Começar uma expedição <span class=\"ds-btn-sun-dot\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></span></a>",
+      "css": ".ds-btn-sun{display:inline-flex;align-items:center;gap:.75rem;height:3.25rem;padding:0 .375rem 0 1.5rem;border-radius:999px;color:#1a1203;font-family:Archivo,system-ui,sans-serif;font-weight:600;text-decoration:none;background:linear-gradient(90deg,#ffe3a1 0%,#ffbe63 55%,#ff9a3c 100%);box-shadow:0 2px 6px -2px rgb(8 18 47/.25);transition:transform .5s cubic-bezier(.16,1,.3,1),filter .3s}.ds-btn-sun:hover{transform:translateY(-2px);filter:brightness(1.03)}.ds-btn-sun:focus-visible{outline:2px solid #2563f5;outline-offset:3px}.ds-btn-sun-dot{display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:999px;background:#f05a05;color:#fff;transition:transform .5s cubic-bezier(.16,1,.3,1)}.ds-btn-sun:hover .ds-btn-sun-dot{transform:translateX(2px) rotate(-45deg)}"
+    },
+    {
+      "name": "Pílula preta",
+      "kind": "button",
+      "refersTo": "button-pill",
+      "description": "Ação secundária (Surpreenda-me, busca).",
+      "html": "<button class=\"ds-btn-pill\">Surpreenda-me</button>",
+      "css": ".ds-btn-pill{display:inline-flex;align-items:center;gap:.6rem;height:3.25rem;padding:0 1.4rem;border:0;border-radius:999px;font-family:Archivo,system-ui,sans-serif;font-weight:600;background:#0a0f1f;color:#fff;cursor:pointer;transition:transform .5s cubic-bezier(.16,1,.3,1)}.ds-btn-pill:hover{transform:translateY(-2px)}.ds-btn-pill:focus-visible{outline:2px solid #2563f5;outline-offset:3px}"
+    },
+    {
+      "name": "Cartão de expedição",
+      "kind": "card",
+      "refersTo": "card-expedition",
+      "description": "Mini céu de domínio, título condensado, tagline na tinta do domínio, cantoneiras em hover.",
+      "html": "<a class=\"ds-card\" href=\"#\"><span class=\"ds-bk ds-tl\"></span><span class=\"ds-bk ds-br\"></span><span class=\"ds-card-in\"><span class=\"ds-card-sky\">07 · Planeta</span><span class=\"ds-card-body\"><span class=\"ds-card-title\">Antípoda</span><span class=\"ds-card-tag\">O outro lado do mundo</span></span></span></a>",
+      "css": ".ds-card{position:relative;display:block;width:18rem;text-decoration:none;color:#0b1a45;font-family:Archivo,system-ui,sans-serif}.ds-bk{position:absolute;width:12px;height:12px;border:0 solid #b9c3d8;transition:border-color .3s,transform .4s cubic-bezier(.16,1,.3,1)}.ds-tl{top:-6px;left:-6px;border-top-width:1.5px;border-left-width:1.5px}.ds-br{bottom:-6px;right:-6px;border-bottom-width:1.5px;border-right-width:1.5px}.ds-card:hover .ds-bk,.ds-card:focus-visible .ds-bk{border-color:#0b1a45}.ds-card:hover .ds-tl{transform:translate(-3px,-3px)}.ds-card:hover .ds-br{transform:translate(3px,3px)}.ds-card-in{display:block;overflow:hidden;border:1px solid #e1e7f1;border-radius:1.4rem;background:#fff;transition:box-shadow .3s}.ds-card:hover .ds-card-in{box-shadow:0 14px 30px -18px rgb(8 18 47/.35)}.ds-card-sky{display:block;height:7rem;padding:1rem 1.25rem;font-family:ui-monospace,monospace;font-size:.75rem;color:rgb(255 255 255/.9);background:radial-gradient(120% 90% at 85% 110%,color-mix(in oklab,#c0520b 45%,transparent) 0%,transparent 60%),linear-gradient(160deg,#5a2104 0%,color-mix(in oklab,#5a2104 55%,#c0520b) 100%)}.ds-card-body{display:block;padding:1.25rem}.ds-card-title{display:block;font-size:2rem;line-height:.95;font-weight:800;letter-spacing:-.02em;font-variation-settings:'wdth' 70}.ds-card-tag{display:block;margin-top:.5rem;font-weight:600;color:#c0520b}.ds-card:focus-visible{outline:2px solid #2563f5;outline-offset:3px}"
+    },
+    {
+      "name": "Campo de seleção",
+      "kind": "input",
+      "refersTo": "input-select",
+      "description": "Selects e campos dos painéis de ferramenta.",
+      "html": "<select class=\"ds-select\"><option>São Paulo</option></select>",
+      "css": ".ds-select{height:2.5rem;width:16rem;padding:0 .75rem;border:1px solid #c9d2e4;border-radius:.75rem;background:#fff;color:#0b1a45;font-family:Archivo,system-ui,sans-serif;font-size:.875rem;outline:none}.ds-select:focus-visible{box-shadow:0 0 0 3px rgb(37 99 245/.5)}"
+    },
+    {
+      "name": "Cabeçalho em pílula",
+      "kind": "nav",
+      "description": "Pílula transparente sobre o céu com wordmark, domínios e ações.",
+      "html": "<nav class=\"ds-nav\"><span class=\"ds-wm\">gatlas<span>.</span></span><a href=\"#\">Universo</a><a href=\"#\" class=\"ds-on\">Planeta</a><a href=\"#\">Natureza</a><span class=\"ds-search\">Buscar</span></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:.25rem;height:3.5rem;padding:0 1rem;border-radius:999px;background:rgb(8 18 47/.85);box-shadow:0 10px 30px -14px rgb(0 0 0/.6);font-family:Archivo,system-ui,sans-serif}.ds-wm{margin-right:1.25rem;font-size:1.6rem;font-weight:800;letter-spacing:-.03em;font-variation-settings:'wdth' 70;color:#f4f6fb}.ds-wm span{color:#f07a1e}.ds-nav a{height:2.25rem;display:inline-flex;align-items:center;padding:0 .75rem;border-radius:999px;font-size:.88rem;font-weight:500;color:rgb(244 246 251/.8);text-decoration:none}.ds-nav a:hover,.ds-nav a:focus-visible{background:rgb(255 255 255/.1);color:#f4f6fb}.ds-nav a.ds-on{color:#f4f6fb;text-decoration:underline;text-decoration-color:#f07a1e;text-decoration-thickness:2px;text-underline-offset:10px}.ds-search{margin-left:auto;height:2.5rem;display:inline-flex;align-items:center;padding:0 1rem;border-radius:999px;background:#0a0f1f;color:#fff;font-size:.88rem}"
+    },
+    {
+      "name": "Faixa de céu de página",
+      "kind": "custom",
+      "description": "Abertura das páginas internas: céu profundo, H1 display condensado, lead white/90.",
+      "html": "<header class=\"ds-intro\"><h1>Explorar o atlas</h1><p>Quinze expedições com dados reais, calculadas agora no seu navegador.</p></header>",
+      "css": ".ds-intro{padding:2.5rem 3rem 3.5rem;border-radius:1.9rem;color:#fff;font-family:Archivo,system-ui,sans-serif;background:linear-gradient(170deg,#050c2a 0%,#0a1f86 45%,#1240d8 100%)}.ds-intro h1{margin:0;font-size:4rem;line-height:.9;font-weight:800;letter-spacing:-.03em;font-variation-settings:'wdth' 70}.ds-intro p{margin:1.25rem 0 0;max-width:36rem;font-size:1.125rem;line-height:1.625;color:rgb(255 255 255/.9)}"
+    },
+    {
+      "name": "Painel de ferramenta",
+      "kind": "card",
+      "refersTo": "panel-tool",
+      "description": "Painel branco com cantoneiras sobre chão hachurado.",
+      "html": "<div class=\"ds-hatch\"><section class=\"ds-panel\"><h2>Resultado</h2><p>12h 41min de luz hoje.</p></section></div>",
+      "css": ".ds-hatch{padding:1rem;border-radius:1.9rem;background-color:#f2f5fb;background-image:repeating-linear-gradient(135deg,rgb(11 26 69/.055) 0 1px,transparent 1px 10px)}.ds-panel{padding:1.5rem;border:1px solid #e1e7f1;border-radius:1.25rem;background:#fff;color:#0b1a45;font-family:Archivo,system-ui,sans-serif}.ds-panel h2{margin:0 0 1rem;font-size:1.5rem;font-weight:700;font-variation-settings:'wdth' 70}.ds-panel p{margin:0}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Céu aberto, a Terra nascendo",
+    "overview": "Gatlas é uma pilha de folhas brancas arredondadas pousadas sobre uma moldura azul-marinho profunda. A home abre num céu azul-royal com estrelas que desce até um horizonte pálido, e o globo desenhado nasce da borda inferior: o globo é o conteúdo, cada pino é uma expedição. Títulos em Archivo condensado e extra-negrito, brancos sobre o céu e marinho sobre a folha.\n\nUma única ação primária por vista, em pílula com degradê de nascer do sol e tampa circular com seta; a ação secundária é uma pílula preta. Diagramas e ferramentas vivem em fundos hachurados e molduras de cantoneiras. Cada domínio tem um \"céu de domínio\" escuro para cabeçalhos e um campo pálido para superfícies. Só tema claro: o modo escuro foi removido de propósito.",
+    "keyCharacteristics": [
+      "Moldura marinho (`frame`) com folhas brancas (`.sheet`) por cima; toda página mora numa folha.",
+      "Céus em degradê (`.sky`, `.sky-deep`, `.domain-sky`, `.footer-sky`) com textura de estrelas.",
+      "Archivo condensado (`wdth` 66 a 78) para toda a voz de título; Geist Mono só para medida.",
+      "Pílulas totalmente arredondadas para ações; cantoneiras e hachura para instrumentos.",
+      "O gato cartógrafo como presença recorrente: no globo, nos cabeçalhos, gigante no rodapé."
+    ],
+    "rules": [
+      {
+        "name": "The White on Sky Rule",
+        "body": "Texto branco sobre qualquer céu usa `white/90` ou mais; `white/80` só em texto auxiliar de painéis escuros de menu.",
+        "section": "colors"
+      },
+      {
+        "name": "The Capped Domain Sky Rule",
+        "body": "O brilho radial do `.domain-sky` usa no máximo 45% da tinta do domínio e nunca mistura branco, para manter texto branco AA.",
+        "section": "colors"
+      },
+      {
+        "name": "The Condensed Voice Rule",
+        "body": "Todo título usa Archivo com `wdth` reduzido (`.font-condensed`, 70; `h1–h3` base 78) e tracking negativo. Nunca uma segunda família de display.",
+        "section": "typography"
+      },
+      {
+        "name": "The Mono Is Measure Rule",
+        "body": "Geist Mono só aparece em medida e numeração, nunca em frase.",
+        "section": "typography"
+      },
+      {
+        "name": "The Navy Scrim Rule",
+        "body": "Números do hero assentam sobre um véu marinho (`rgb(4 10 40)` a 82–92%) subindo da base do globo; nunca texto branco direto sobre o globo.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** pousar toda página numa `.sheet` sobre a moldura `frame` e abrir com uma faixa de céu.",
+      "**Do** usar `.domain-sky` com `THEME_STYLE[x].sky` para cabeçalhos de domínio e `bg-<dominio>-field` para superfícies pálidas.",
+      "**Do** manter texto branco sobre céu em `white/90` ou mais, e figuras do hero sobre o véu marinho.",
+      "**Do** preservar o `#seeb-content-wrapper` pré-renderizado em `src/app/layout.tsx`: o widget de acessibilidade SeeB depende dele para não mover nós do React."
+    ],
+    "donts": [
+      "**Don't** colocar mais de uma pílula do sol por vista; a segunda ação é a pílula preta.",
+      "**Don't** reintroduzir tema escuro: a variante `dark` existe só para que classes `dark:` do shadcn nunca disparem.",
+      "**Don't** clarear o `.domain-sky` com branco ou passar de 45% de tinta no brilho radial.",
+      "**Don't** usar Geist Mono em frases nem uma segunda família de display."
+    ]
+  }
+}

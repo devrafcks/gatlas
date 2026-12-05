@@ -3,7 +3,7 @@ import type { ThemeSlug } from "@/content/types";
 
 /**
  * Literal class names per domain so Tailwind can see them at build time.
- * `sky` feeds the .domain-sky gradient (same in both themes); `hex` is the
+ * `sky` feeds the .domain-sky gradient (light theme only); `hex` is the
  * domain ink for SVG pins on light grounds, `glow` its tint on night grounds.
  */
 export const THEME_STYLE: Record<

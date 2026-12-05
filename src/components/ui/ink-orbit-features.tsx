@@ -6,7 +6,7 @@
  * printed pages, the engines that run in the visitor's browser, and a real
  * computed series (day length over the year) the visitor can scrub.
  *
- * Colours come from the site tokens, so it follows the light and dark themes.
+ * Colours come from the site tokens (light theme only).
  * Motion stops under prefers-reduced-motion.
  */
 
