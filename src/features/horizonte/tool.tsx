@@ -253,12 +253,12 @@ function Profile({ rows, eye, distance }: { rows: { d: number; apparent: number;
           </text>
         </g>
       ))}
-      <path d={area} className="fill-[#dde8cd] dark:fill-[#2b3a2c]" />
+      <path d={area} className="fill-[#dde8cd]" />
       {rows.slice(1).map((r, i) =>
-        r.visible ? <line key={i} x1={x(rows[i].d)} x2={x(r.d)} y1={y(rows[i].apparent)} y2={y(r.apparent)} stroke="#3d6930" strokeWidth="3" strokeLinecap="round" /> : null,
+        r.visible ? <line key={i} x1={x(rows[i].d)} x2={x(r.d)} y1={y(rows[i].apparent)} y2={y(r.apparent)} stroke="#2c7a3a" strokeWidth="3" strokeLinecap="round" /> : null,
       )}
       <path d={rows.map((r, i) => `${i ? "L" : "M"}${x(r.d).toFixed(1)},${y(r.apparent).toFixed(1)}`).join("")} fill="none" stroke="currentColor" strokeOpacity="0.5" strokeWidth="1" />
-      <circle cx={x(0)} cy={y(eye)} r="5" fill="#a48a50" />
+      <circle cx={x(0)} cy={y(eye)} r="5" fill="#f07a1e" />
       <text x={x(0) + 9} y={y(eye) - 8} fontSize="12" className="fill-foreground">
         Você
       </text>

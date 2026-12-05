@@ -150,13 +150,13 @@ export default function UltimaLuzTool() {
             return (
               <g>
                 {bands.map((b, i) => (
-                  <path key={i} d={path(b) ?? ""} fill="#101a16" fillOpacity={i === 3 ? 0.42 : 0.13} />
+                  <path key={i} d={path(b) ?? ""} fill="#050c2a" fillOpacity={i === 3 ? 0.42 : 0.13} />
                 ))}
-                <path d={path(bands[0]) ?? ""} fill="none" stroke="#c9ae6e" strokeWidth="1.2" />
+                <path d={path(bands[0]) ?? ""} fill="none" stroke="#ffb547" strokeWidth="1.2" />
                 {s && (
                   <g transform={`translate(${s[0]} ${s[1]})`}>
                     <circle r="11" fill="#f2cf74" fillOpacity="0.35" />
-                    <circle r="6" fill="#e9b949" stroke="#fffcf4" strokeWidth="1.5" />
+                    <circle r="6" fill="#e9b949" stroke="#ffffff" strokeWidth="1.5" />
                   </g>
                 )}
                 {states.map(({ place, alt }) => {
@@ -164,7 +164,7 @@ export default function UltimaLuzTool() {
                   if (!p) return null;
                   return (
                     <g key={place.name} transform={`translate(${p[0]} ${p[1]})`}>
-                      <circle r="4.5" fill={alt > 0 ? "#293b33" : "#fffcf4"} stroke={alt > 0 ? "#fffcf4" : "#293b33"} strokeWidth="1.5" />
+                      <circle r="4.5" fill={alt > 0 ? "#0b1a45" : "#ffffff"} stroke={alt > 0 ? "#ffffff" : "#0b1a45"} strokeWidth="1.5" />
                       <text x="8" y="4" className="fill-foreground text-[12px] font-semibold [paint-order:stroke] stroke-card" strokeWidth="3">
                         {place.name}
                       </text>

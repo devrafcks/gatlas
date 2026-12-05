@@ -18,12 +18,12 @@ import { EXAMPLE_PLACES } from "@/lib/geocode";
 import { cn } from "@/lib/utils";
 
 const GROUPS = [
-  { v: "", l: "Todos os seres vivos", color: "#7a6232" },
-  { v: "1", l: "Animais", color: "#8a3b2e" },
-  { v: "6", l: "Plantas", color: "#3d6930" },
+  { v: "", l: "Todos os seres vivos", color: "#b0500b" },
+  { v: "1", l: "Animais", color: "#b2382a" },
+  { v: "6", l: "Plantas", color: "#2c7a3a" },
   { v: "5", l: "Fungos", color: "#5d3e6f" },
 ];
-const KINGDOM_COLOR: Record<string, string> = { Animalia: "#8a3b2e", Plantae: "#3d6930", Fungi: "#5d3e6f" };
+const KINGDOM_COLOR: Record<string, string> = { Animalia: "#b2382a", Plantae: "#2c7a3a", Fungi: "#5d3e6f" };
 
 interface GbifOccurrence {
   key: number;
@@ -183,7 +183,7 @@ export default function SelvagemTool() {
         latitude: o.decimalLatitude,
         longitude: o.decimalLongitude,
         label: o.species ?? o.scientificName,
-        color: active === null || (o.speciesKey ?? o.taxonKey) === active ? KINGDOM_COLOR[o.kingdom ?? ""] ?? "#7a6232" : "#c7c0ae",
+        color: active === null || (o.speciesKey ?? o.taxonKey) === active ? KINGDOM_COLOR[o.kingdom ?? ""] ?? "#b0500b" : "#c9d2e4",
       })),
     [occ, active],
   );
@@ -332,7 +332,7 @@ export default function SelvagemTool() {
                     <img src={s.photo.url} alt="" loading="lazy" className="aspect-square w-full rounded-xl object-cover" />
                   ) : (
                     <span className="grid aspect-square place-items-center rounded-xl bg-muted" aria-hidden>
-                      <span className="size-2.5 rounded-full" style={{ background: KINGDOM_COLOR[s.kingdom ?? ""] ?? "#7a6232" }} />
+                      <span className="size-2.5 rounded-full" style={{ background: KINGDOM_COLOR[s.kingdom ?? ""] ?? "#b0500b" }} />
                     </span>
                   )}
                   <span className="min-w-0">

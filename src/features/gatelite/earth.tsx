@@ -106,7 +106,7 @@ export function EarthSection({ region, setRegion, dateB, setDateB }: { region: R
               onLoad={() => setLoaded((m) => ({ ...m, [srcA]: "ok" }))}
               onError={() => setLoaded((m) => ({ ...m, [srcA]: "error" }))}
             />
-            <div className="pointer-events-none absolute inset-y-0 w-0.5 bg-[#f5f0e4]" style={{ left: `${split}%` }} aria-hidden />
+            <div className="pointer-events-none absolute inset-y-0 w-0.5 bg-[#f4f6fb]" style={{ left: `${split}%` }} aria-hidden />
             <span className="absolute top-3 left-3 rounded-full bg-black/55 px-2.5 py-1 font-mono text-xs text-white tabular">{dateA}</span>
             <span className="absolute top-3 right-3 rounded-full bg-black/55 px-2.5 py-1 font-mono text-xs text-white tabular">{dateB}</span>
             {(!loaded[srcA] || !loaded[srcB]) && (

@@ -1,10 +1,26 @@
 import { Orbit, Earth, Sprout, Landmark, UsersRound, type LucideIcon } from "lucide-react";
 import type { ThemeSlug } from "@/content/types";
 
-/** Literal class names per domain so Tailwind can see them at build time. */
+/**
+ * Literal class names per domain so Tailwind can see them at build time.
+ * `sky` feeds the .domain-sky gradient (same in both themes); `hex` is the
+ * domain ink for SVG pins on light grounds, `glow` its tint on night grounds.
+ */
 export const THEME_STYLE: Record<
   ThemeSlug,
-  { text: string; bg: string; field: string; border: string; ring: string; fill: string; stroke: string; icon: LucideIcon; hex: string }
+  {
+    text: string;
+    bg: string;
+    field: string;
+    border: string;
+    ring: string;
+    fill: string;
+    stroke: string;
+    sky: string;
+    icon: LucideIcon;
+    hex: string;
+    glow: string;
+  }
 > = {
   universo: {
     text: "text-universo",
@@ -14,8 +30,10 @@ export const THEME_STYLE: Record<
     ring: "ring-universo/40",
     fill: "fill-universo",
     stroke: "stroke-universo",
+    sky: "[--d-ink:#3a3fc0] [--d-deep:#12164f]",
     icon: Orbit,
-    hex: "#2e3a66",
+    hex: "#3a3fc0",
+    glow: "#8f95ff",
   },
   planeta: {
     text: "text-planeta",
@@ -25,8 +43,10 @@ export const THEME_STYLE: Record<
     ring: "ring-planeta/40",
     fill: "fill-planeta",
     stroke: "stroke-planeta",
+    sky: "[--d-ink:#c0520b] [--d-deep:#5a2104]",
     icon: Earth,
-    hex: "#8f5320",
+    hex: "#c0520b",
+    glow: "#ffa15c",
   },
   natureza: {
     text: "text-natureza",
@@ -36,8 +56,10 @@ export const THEME_STYLE: Record<
     ring: "ring-natureza/40",
     fill: "fill-natureza",
     stroke: "stroke-natureza",
+    sky: "[--d-ink:#2c7a3a] [--d-deep:#0d3a19]",
     icon: Sprout,
-    hex: "#3d6930",
+    hex: "#2c7a3a",
+    glow: "#7fd08c",
   },
   historia: {
     text: "text-historia",
@@ -47,8 +69,10 @@ export const THEME_STYLE: Record<
     ring: "ring-historia/40",
     fill: "fill-historia",
     stroke: "stroke-historia",
+    sky: "[--d-ink:#b2382a] [--d-deep:#4f130c]",
     icon: Landmark,
-    hex: "#8a3b2e",
+    hex: "#b2382a",
+    glow: "#ff8e7e",
   },
   humanidade: {
     text: "text-humanidade",
@@ -58,7 +82,9 @@ export const THEME_STYLE: Record<
     ring: "ring-humanidade/40",
     fill: "fill-humanidade",
     stroke: "stroke-humanidade",
+    sky: "[--d-ink:#0b7381] [--d-deep:#06353d]",
     icon: UsersRound,
-    hex: "#205f65",
+    hex: "#0b7381",
+    glow: "#6fd3df",
   },
 };

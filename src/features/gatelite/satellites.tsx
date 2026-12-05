@@ -19,19 +19,19 @@ import countryNames from "@/content/geo/country-names.json";
 const NAMES = countryNames as Record<string, { name: string }>;
 
 export const SATELLITES = [
-  { id: 25544, name: "Estação Espacial Internacional", group: "Estações espaciais", color: "#a48a50" },
-  { id: 48274, name: "Tiangong", group: "Estações espaciais", color: "#c9ae6e" },
+  { id: 25544, name: "Estação Espacial Internacional", group: "Estações espaciais", color: "#f07a1e" },
+  { id: 48274, name: "Tiangong", group: "Estações espaciais", color: "#ffb547" },
   { id: 20580, name: "Telescópio Hubble", group: "Ciência", color: "#7f8fd1" },
-  { id: 39084, name: "Landsat 8", group: "Observação da Terra", color: "#3d6930" },
+  { id: 39084, name: "Landsat 8", group: "Observação da Terra", color: "#2c7a3a" },
   { id: 49260, name: "Landsat 9", group: "Observação da Terra", color: "#5b8a4a" },
   { id: 25994, name: "Terra (MODIS)", group: "Observação da Terra", color: "#6f9a5d" },
-  { id: 27424, name: "Aqua (MODIS)", group: "Observação da Terra", color: "#205f65" },
+  { id: 27424, name: "Aqua (MODIS)", group: "Observação da Terra", color: "#0b7381" },
   { id: 40697, name: "Sentinel-2A", group: "Observação da Terra", color: "#2f7c84" },
   { id: 42063, name: "Sentinel-2B", group: "Observação da Terra", color: "#4c969d" },
   { id: 47699, name: "Amazonia-1", group: "Observação da Terra", color: "#8f5320" },
   { id: 44883, name: "CBERS-4A", group: "Observação da Terra", color: "#b26a2e" },
   { id: 43013, name: "NOAA-20", group: "Clima e tempo", color: "#5d3e6f" },
-  { id: 41866, name: "GOES-16", group: "Clima e tempo", color: "#8a3b2e" },
+  { id: 41866, name: "GOES-16", group: "Clima e tempo", color: "#b2382a" },
 ] as const;
 
 interface Tle {
@@ -166,7 +166,7 @@ export function SatellitesSection() {
                 <path
                   d={path({ type: "LineString", coordinates: track }) ?? ""}
                   fill="none"
-                  stroke={sel?.color ?? "#a48a50"}
+                  stroke={sel?.color ?? "#f07a1e"}
                   strokeWidth="1.6"
                   strokeDasharray="5 4"
                   className="[animation:route-dash_1.2s_linear_infinite] motion-reduce:animate-none"
@@ -179,7 +179,7 @@ export function SatellitesSection() {
                 return (
                   <g key={p.id} transform={`translate(${xy[0]},${xy[1]})`} className="cursor-pointer" onClick={() => setSelected(p.id)}>
                     {on && <circle r="11" fill={p.color} fillOpacity="0.2" />}
-                    <circle r={on ? 5.5 : 3.6} fill={p.color} stroke="#fffcf4" strokeWidth="1.2" />
+                    <circle r={on ? 5.5 : 3.6} fill={p.color} stroke="#ffffff" strokeWidth="1.2" />
                     <title>{p.name}</title>
                   </g>
                 );

@@ -201,11 +201,11 @@ export default function MesmoCeuTool() {
                   </clipPath>
                 </defs>
                 <rect width={W} height={H} fill="#141a33" />
-                <circle cx={CX} cy={CY} r={R + 18} fill="none" stroke="#a48a50" strokeOpacity="0.5" />
+                <circle cx={CX} cy={CY} r={R + 18} fill="none" stroke="#f07a1e" strokeOpacity="0.5" />
                 <circle cx={CX} cy={CY} r={R} fill="url(#mc-sky)" />
                 <g clipPath="url(#mc-clip)">
                   {[30, 60].map((alt) => (
-                    <circle key={alt} cx={CX} cy={CY} r={R * Math.tan(((90 - alt) * RAD) / 2)} fill="none" stroke="#f1ecdf" strokeOpacity="0.07" />
+                    <circle key={alt} cx={CX} cy={CY} r={R * Math.tan(((90 - alt) * RAD) / 2)} fill="none" stroke="#eef2fb" strokeOpacity="0.07" />
                   ))}
                   {lines && <path d={scene.segments.join("")} fill="none" stroke="#a9b6e0" strokeOpacity="0.38" strokeWidth="0.9" />}
                   {scene.stars.map((s, i) => {
@@ -224,7 +224,7 @@ export default function MesmoCeuTool() {
                       .map((s) => {
                         const [x, y] = project(s.alt, s.az);
                         return (
-                          <text key={s.name} x={x + 6} y={y - 5} fill="#f1ecdf" fillOpacity="0.85" fontSize="12">
+                          <text key={s.name} x={x + 6} y={y - 5} fill="#eef2fb" fillOpacity="0.85" fontSize="12">
                             {STAR_PT[s.name] ?? s.name}
                           </text>
                         );
@@ -243,27 +243,27 @@ export default function MesmoCeuTool() {
                     );
                   })}
                 </g>
-                <circle cx={CX} cy={CY} r={R} fill="none" stroke="#a48a50" strokeWidth="1.5" />
+                <circle cx={CX} cy={CY} r={R} fill="none" stroke="#f07a1e" strokeWidth="1.5" />
                 {CARDINALS.map((c) => {
                   const x = CX - (R + 9) * Math.sin(c.az * RAD);
                   const y = CY - (R + 9) * Math.cos(c.az * RAD);
                   return (
-                    <text key={c.l} x={x} y={y + 4} fill="#c9ae6e" fontSize="13" fontWeight="600" textAnchor="middle">
+                    <text key={c.l} x={x} y={y + 4} fill="#ffb547" fontSize="13" fontWeight="600" textAnchor="middle">
                       {c.l}
                     </text>
                   );
                 })}
-                <text x={CX} y={830} fill="#f5f0e4" fontSize="34" fontWeight="600" textAnchor="middle">
+                <text x={CX} y={830} fill="#f4f6fb" fontSize="34" fontWeight="600" textAnchor="middle">
                   {caption || `O céu de ${place.name}`}
                 </text>
-                <text x={CX} y={872} fill="#d9d3c2" fontSize="18" textAnchor="middle">
+                <text x={CX} y={872} fill="#d3dbea" fontSize="18" textAnchor="middle">
                   {formatDateLong(date)} · {time}
                 </text>
-                <text x={CX} y={902} fill="#aab6aa" fontSize="14" textAnchor="middle" letterSpacing="1">
+                <text x={CX} y={902} fill="#aeb9d6" fontSize="14" textAnchor="middle" letterSpacing="1">
                   {formatLatLon(place.latitude, place.longitude)}
                 </text>
-                <line x1={CX - 60} x2={CX + 60} y1={942} y2={942} stroke="#a48a50" strokeOpacity="0.6" />
-                <text x={CX} y={980} fill="#a48a50" fontSize="15" textAnchor="middle">
+                <line x1={CX - 60} x2={CX + 60} y1={942} y2={942} stroke="#f07a1e" strokeOpacity="0.6" />
+                <text x={CX} y={980} fill="#f07a1e" fontSize="15" textAnchor="middle">
                   gatlas.
                 </text>
               </svg>

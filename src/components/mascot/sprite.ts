@@ -28,22 +28,22 @@ export interface SpriteOptions {
 }
 
 const C = {
-  paper: "#F5F0E4",
-  white: "#FFFCF4",
-  gold: "#A48A50",
-  goldLight: "#C9AE6E",
-  ink: "#293B33",
-  moss: "#34483D",
-  night: "#202D28",
-  fern: "#7FA36A",
-  khaki: "#CDB680",
-  khakiDark: "#A88F58",
+  paper: "#F4F6FB",
+  white: "#FFFFFF",
+  gold: "#F07A1E",
+  goldLight: "#FFB547",
+  ink: "#0E1C4A",
+  moss: "#1E3170",
+  night: "#08122F",
+  fern: "#5FB36D",
+  khaki: "#E9C27A",
+  khakiDark: "#C9963F",
 };
 
 function tones(tone: SpriteTone) {
   return tone === "grey"
-    ? { body: "#6E7972", shade: "#5D6762", belly: "#8A948D", inner: "#B9A57A" }
-    : { body: C.ink, shade: C.night, belly: C.moss, inner: "#7C6A44" };
+    ? { body: "#66708F", shade: "#535C7A", belly: "#8891AD", inner: "#E3A86B" }
+    : { body: C.ink, shade: C.night, belly: C.moss, inner: "#C9773A" };
 }
 
 const ORBIT_BACK = "M14 48 A46 12 0 0 1 106 48";

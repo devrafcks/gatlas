@@ -15,8 +15,8 @@ import type { Place } from "@/lib/geo";
 const BRASILIA: Place = { name: "Brasília", latitude: -15.7797, longitude: -47.9297, country: "Brasil", countryCode: "BR", admin1: "Distrito Federal" };
 const MONTHS = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
 const LAST_FULL_YEAR = new Date().getFullYear() - 1;
-const C_A = "#205f65";
-const C_B = "#8a3b2e";
+const C_A = "#0b7381";
+const C_B = "#b2382a";
 
 interface Daily {
   time: string[];

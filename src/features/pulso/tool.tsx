@@ -52,10 +52,10 @@ const LEVELS = [
 ];
 
 function depthClass(d: number | null) {
-  if (d === null) return { label: "desconhecida", color: "#8a8f86" };
+  if (d === null) return { label: "desconhecida", color: "#8790aa" };
   if (d < 70) return { label: "rasa (< 70 km)", color: "#c8642b" };
   if (d < 300) return { label: "intermediária (70–300 km)", color: "#7d5ba6" };
-  return { label: "profunda (> 300 km)", color: "#2e3a66" };
+  return { label: "profunda (> 300 km)", color: "#3a3fc0" };
 }
 
 const fmtMag = (m: number | null) => (m === null ? "desconhecida" : m.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }));
@@ -232,7 +232,7 @@ export default function PulsoTool() {
                       r={Math.min(r, 26)}
                       fill={depthClass(q.depth).color}
                       fillOpacity={q.id === selected ? 0.95 : 0.55}
-                      stroke={q.id === selected ? "#fffcf4" : fresh ? "#f2cf74" : "rgb(0 0 0 / 0.25)"}
+                      stroke={q.id === selected ? "#ffffff" : fresh ? "#f2cf74" : "rgb(0 0 0 / 0.25)"}
                       strokeWidth={q.id === selected || fresh ? 2 : 0.6}
                       className="cursor-pointer"
                       onClick={() => setSelected(q.id)}

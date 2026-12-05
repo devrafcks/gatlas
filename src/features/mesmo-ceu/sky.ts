@@ -72,8 +72,8 @@ export function makeHorizonTransform(date: Date, lat: number, lon: number) {
 }
 
 export const BODIES = [
-  { body: Astronomy.Body.Moon, name: "Lua", color: "#f1ecdf" },
-  { body: Astronomy.Body.Mercury, name: "Mercúrio", color: "#cfc6b4" },
+  { body: Astronomy.Body.Moon, name: "Lua", color: "#eef2fb" },
+  { body: Astronomy.Body.Mercury, name: "Mercúrio", color: "#c9d2e4" },
   { body: Astronomy.Body.Venus, name: "Vênus", color: "#fff3c9" },
   { body: Astronomy.Body.Mars, name: "Marte", color: "#e3876a" },
   { body: Astronomy.Body.Jupiter, name: "Júpiter", color: "#f0dcb4" },

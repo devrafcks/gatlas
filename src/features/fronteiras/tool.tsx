@@ -13,10 +13,10 @@ import { cn } from "@/lib/utils";
 import { ENTITIES, FIRST_YEAR, KEY_YEARS, KIND_LABEL, entitiesForYear, type EntityKind, type HistoricalEntity } from "./data";
 
 const NOW = new Date().getFullYear();
-const UNION_COLORS = ["#8a3b2e", "#205f65", "#5d3e6f", "#3d6930", "#8f5320", "#2e3a66", "#7a4a63"];
+const UNION_COLORS = ["#b2382a", "#0b7381", "#5d3e6f", "#2c7a3a", "#8f5320", "#3a3fc0", "#7a4a63"];
 const KIND_COLOR: Record<EntityKind, string> = {
-  uniao: "#8a3b2e",
-  colonia: "#c9ae6e",
+  uniao: "#b2382a",
+  colonia: "#ffb547",
   divisao: "#b8735a",
   ocupacao: "#6d5a7a",
   nome: "#9fb3a6",
@@ -72,8 +72,8 @@ export default function FronteirasTool() {
         <>
           <defs>
             <pattern id={`hatch-${y}`} width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-              <rect width="5" height="5" fill="#e8d9b2" />
-              <line x1="0" y1="0" x2="0" y2="5" stroke="#a48a50" strokeWidth="1.6" />
+              <rect width="5" height="5" fill="#ffe3a1" />
+              <line x1="0" y1="0" x2="0" y2="5" stroke="#f07a1e" strokeWidth="1.6" />
             </pattern>
           </defs>
           {world.countries.features.map((f, i) => {
@@ -86,7 +86,7 @@ export default function FronteirasTool() {
                 d={path(f) ?? ""}
                 fill={e.kind === "colonia" ? `url(#hatch-${y})` : colorFor(e)}
                 fillOpacity={selected && !on ? 0.35 : 0.9}
-                stroke={on ? "#202d28" : "#fffcf4"}
+                stroke={on ? "#08122f" : "#ffffff"}
                 strokeWidth={on ? 1.2 : 0.5}
                 className="cursor-pointer transition-[fill-opacity]"
                 onClick={() => setSelected(on ? null : e.id)}
@@ -152,7 +152,7 @@ export default function FronteirasTool() {
               <span key={k} className="flex items-center gap-2 text-muted-foreground">
                 <span
                   className="size-3.5 shrink-0 rounded-sm border border-foreground/10"
-                  style={{ background: k === "colonia" ? "repeating-linear-gradient(45deg,#e8d9b2 0 2px,#a48a50 2px 3.5px)" : KIND_COLOR[k] }}
+                  style={{ background: k === "colonia" ? "repeating-linear-gradient(45deg,#ffe3a1 0 2px,#f07a1e 2px 3.5px)" : KIND_COLOR[k] }}
                   aria-hidden
                 />
                 {KIND_LABEL[k]}

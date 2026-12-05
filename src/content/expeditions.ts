@@ -439,7 +439,6 @@ export function formatNumber(id: number) {
   return String(id).padStart(2, "0");
 }
 
-export const FEATURED = ["antipoda", "ultima-luz", "pulso"];
 
 export const FRESHNESS_LABEL: Record<Freshness, string> = {
   "tempo-real": "Consulta em tempo real",

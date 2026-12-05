@@ -16,18 +16,18 @@ import type { Region } from "./earth";
 
 const CATEGORY: Record<string, { label: string; color: string }> = {
   wildfires: { label: "Incêndios", color: "#c2562f" },
-  severeStorms: { label: "Tempestades severas", color: "#2e3a66" },
-  volcanoes: { label: "Vulcões", color: "#8a3b2e" },
+  severeStorms: { label: "Tempestades severas", color: "#3a3fc0" },
+  volcanoes: { label: "Vulcões", color: "#b2382a" },
   seaLakeIce: { label: "Gelo marinho e lacustre", color: "#4c969d" },
-  floods: { label: "Inundações", color: "#205f65" },
+  floods: { label: "Inundações", color: "#0b7381" },
   earthquakes: { label: "Terremotos", color: "#8f5320" },
-  drought: { label: "Seca", color: "#a48a50" },
+  drought: { label: "Seca", color: "#f07a1e" },
   dustHaze: { label: "Poeira e névoa", color: "#b8a27a" },
   landslides: { label: "Deslizamentos", color: "#6b4a2e" },
   manmade: { label: "Origem humana", color: "#5d3e6f" },
   snow: { label: "Neve", color: "#8aa4b8" },
   tempExtremes: { label: "Temperaturas extremas", color: "#b0413e" },
-  waterColor: { label: "Cor da água", color: "#3d6930" },
+  waterColor: { label: "Cor da água", color: "#2c7a3a" },
 };
 
 interface EonetEvent {
@@ -153,8 +153,8 @@ export function EventsSection({ onShowOnEarth }: { onShowOnEarth: (region: Regio
                     cx={xy[0]}
                     cy={xy[1]}
                     r={on ? 7 : 4}
-                    fill={CATEGORY[e.category]?.color ?? "#7a6232"}
-                    stroke="#fffcf4"
+                    fill={CATEGORY[e.category]?.color ?? "#b0500b"}
+                    stroke="#ffffff"
                     strokeWidth={on ? 2 : 0.8}
                     className="cursor-pointer"
                     onClick={() => setSelected(e.id)}
@@ -168,7 +168,7 @@ export function EventsSection({ onShowOnEarth }: { onShowOnEarth: (region: Regio
           <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-muted-foreground">
             {byCat.map(([c]) => (
               <span key={c} className="flex items-center gap-1.5">
-                <span className="size-2.5 rounded-full" style={{ background: CATEGORY[c]?.color ?? "#7a6232" }} aria-hidden />
+                <span className="size-2.5 rounded-full" style={{ background: CATEGORY[c]?.color ?? "#b0500b" }} aria-hidden />
                 {CATEGORY[c]?.label ?? c}
               </span>
             ))}

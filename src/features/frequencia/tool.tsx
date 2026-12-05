@@ -329,8 +329,8 @@ export default function FrequenciaTool() {
                     cx={p[0]}
                     cy={p[1]}
                     r={on ? 6 : 3.2}
-                    className={cn("cursor-pointer", on ? "fill-[#a48a50]" : "fill-[#205f65]")}
-                    stroke="#fffcf4"
+                    className={cn("cursor-pointer", on ? "fill-[#f07a1e]" : "fill-[#0b7381]")}
+                    stroke="#ffffff"
                     strokeWidth={on ? 1.5 : 0.6}
                     onClick={() => play(s)}
                   >

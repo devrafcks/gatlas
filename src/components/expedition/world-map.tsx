@@ -35,10 +35,10 @@ export function WorldMap({ label, className, countryFill, children }: WorldMapPr
   const sphere = useMemo(() => path({ type: "Sphere" }) ?? "", [path]);
 
   return (
-    <div className={cn("relative overflow-hidden rounded-2xl border border-border bg-[#e9efe9] dark:bg-[#1a2622]", className)}>
+    <div className={cn("relative overflow-hidden rounded-2xl border border-border bg-[#e6eefc]", className)}>
       <svg viewBox={`0 0 ${MAP_W} ${MAP_H}`} role="img" aria-label={label} className="block h-auto w-full">
-        <path d={sphere} className="fill-[#dfe8e4] dark:fill-[#1d2d28]" />
-        <path d={graticule} fill="none" className="stroke-[#a48a50]/35" strokeWidth="0.5" />
+        <path d={sphere} className="fill-[#dbe6fa]" />
+        <path d={graticule} fill="none" className="stroke-[#f07a1e]/35" strokeWidth="0.5" />
         {world &&
           (countryFill ? (
             world.countries.features.map((f, i) => (
@@ -46,7 +46,7 @@ export function WorldMap({ label, className, countryFill, children }: WorldMapPr
                 key={i}
                 d={path(f) ?? ""}
                 fill={countryFill((f as { id?: string }).id, f.properties.name) ?? "var(--map-land)"}
-                className="[--map-land:#f3ecdc] dark:[--map-land:#33443c]"
+                className="[--map-land:#ffffff]"
                 stroke="currentColor"
                 strokeOpacity="0.25"
                 strokeWidth="0.4"
@@ -54,11 +54,11 @@ export function WorldMap({ label, className, countryFill, children }: WorldMapPr
             ))
           ) : (
             <>
-              <path d={path(world.land) ?? ""} className="fill-[#f3ecdc] dark:fill-[#33443c]" />
-              <path d={path(world.borders) ?? ""} fill="none" className="stroke-[#293b33]/25 dark:stroke-[#f1ecdf]/20" strokeWidth="0.4" />
+              <path d={path(world.land) ?? ""} className="fill-[#ffffff]" />
+              <path d={path(world.borders) ?? ""} fill="none" className="stroke-[#0b1a45]/25" strokeWidth="0.4" />
             </>
           ))}
-        <path d={sphere} fill="none" className="stroke-[#a48a50]/70" strokeWidth="1" />
+        <path d={sphere} fill="none" className="stroke-[#f07a1e]/70" strokeWidth="1" />
         {world && children?.({ projection, path, world })}
       </svg>
       {!world && !error && <div className="absolute inset-0 animate-pulse bg-muted/40" aria-hidden />}

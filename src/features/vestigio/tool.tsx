@@ -218,7 +218,7 @@ export default function VestigioTool() {
             <RadarMap
               center={place}
               radiusKm={radius}
-              points={inRange.map((r) => ({ id: r.id, latitude: r.latitude, longitude: r.longitude, label: `${r.title} (${r.year})`, color: "#8a3b2e" }))}
+              points={inRange.map((r) => ({ id: r.id, latitude: r.latitude, longitude: r.longitude, label: `${r.title} (${r.year})`, color: "#b2382a" }))}
               activeId={active}
               onSelect={setActive}
               label={`${inRange.length} registros visuais em ${radius} km de ${place.name}, entre ${from} e ${to}`}
@@ -240,7 +240,7 @@ export default function VestigioTool() {
                 className="mt-5"
                 height={180}
                 labels={decades.labels}
-                series={[{ name: "Imagens", color: "#8a3b2e", values: decades.values }]}
+                series={[{ name: "Imagens", color: "#b2382a", values: decades.values }]}
                 unit="imagens"
                 label="Imagens datadas por década"
                 format={(v) => String(Math.round(v))}

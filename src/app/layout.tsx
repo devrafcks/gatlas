@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Roboto_Flex, Geist_Mono } from "next/font/google";
+import Script from "next/script";
+import { Archivo, Geist_Mono } from "next/font/google";
 import { Providers } from "@/components/providers";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
@@ -7,10 +8,10 @@ import { JsonLd } from "@/components/json-ld";
 import { SITE, absoluteUrl } from "@/lib/site";
 import "./globals.css";
 
-const robotoFlex = Roboto_Flex({
-  variable: "--font-roboto-flex",
+const archivo = Archivo({
+  variable: "--font-archivo",
   subsets: ["latin", "latin-ext"],
-  axes: ["opsz", "wdth", "GRAD", "XTRA"],
+  axes: ["wdth"],
   display: "swap",
 });
 
@@ -64,11 +65,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f5f0e4" },
-    { media: "(prefers-color-scheme: dark)", color: "#202d28" },
-  ],
-  colorScheme: "light dark",
+  themeColor: "#08122f",
+  colorScheme: "light",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -76,41 +74,47 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="pt-BR"
       suppressHydrationWarning
-      className={`${robotoFlex.variable} ${geistMono.variable} antialiased`}
+      className={`${archivo.variable} ${geistMono.variable} antialiased`}
     >
-      <body className="flex min-h-dvh flex-col">
-        <a
-          href="#conteudo"
-          className="sr-only z-50 rounded-lg bg-primary px-4 py-2 text-primary-foreground focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
-        >
-          Pular para o conteúdo
-        </a>
-        <div className="paper-grain pointer-events-none fixed inset-0 -z-10 opacity-60 dark:opacity-20" aria-hidden />
-        <Providers>
-          <SiteHeader />
-          <main id="conteudo" className="flex-1">
-            {children}
-          </main>
-          <SiteFooter />
-        </Providers>
-        <JsonLd
-          data={{
-            "@context": "https://schema.org",
-            "@type": "WebSite",
-            name: SITE.name,
-            alternateName: SITE.wordmark,
-            url: SITE.url,
-            description: SITE.description,
-            inLanguage: "pt-BR",
-            publisher: {
-              "@type": "Organization",
+      <body>
+        {/* The SeeB accessibility widget filters #seeb-content-wrapper. Rendering it here stops the widget from creating its own and moving React-owned nodes, which crashes navigation. */}
+        <div id="seeb-content-wrapper" className="flex min-h-dvh flex-col">
+          <a
+            href="#conteudo"
+            className="sr-only z-50 rounded-lg bg-primary px-4 py-2 text-primary-foreground focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+          >
+            Pular para o conteúdo
+          </a>
+          <Providers>
+            <SiteHeader />
+            <main id="conteudo" className="flex-1">
+              {children}
+            </main>
+            <SiteFooter />
+          </Providers>
+          <JsonLd
+            data={{
+              "@context": "https://schema.org",
+              "@type": "WebSite",
               name: SITE.name,
+              alternateName: SITE.wordmark,
               url: SITE.url,
-              logo: absoluteUrl("/brand/gatlas-mark.png"),
-              sameAs: [SITE.repo],
-            },
-          }}
-        />
+              description: SITE.description,
+              inLanguage: "pt-BR",
+              publisher: {
+                "@type": "Organization",
+                name: SITE.name,
+                url: SITE.url,
+                logo: absoluteUrl("/brand/gatlas-mark.png"),
+                sameAs: [SITE.repo],
+              },
+            }}
+          />
+        </div>
+        {/* SeeB: default the button to bottom-right (clear of the hero CTA) unless the visitor already chose a place, then load it. */}
+        <Script id="seeb-widget" strategy="afterInteractive">
+          {`try{if(!localStorage.getItem("seeb.settings"))localStorage.setItem("seeb.settings",JSON.stringify({widgetPositionPreset:"bottom-right"}))}catch(e){}var s=document.createElement("script");s.src="https://seeb-widget.pages.dev/widget.js";s.defer=true;document.body.appendChild(s);`}
+        </Script>
       </body>
     </html>
   );

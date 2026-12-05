@@ -2,29 +2,29 @@
 version: 1
 slug: "src-app-page-tsx"
 primary_target: "src/app/page.tsx"
-related_targets: ["src/components/site-header.tsx"]
+related_targets: ["src/components/layout/site-header.tsx","src/components/layout/site-footer.tsx"]
 ---
 
 # Surface brief: home (/)
 
-Scope: home page and the shared shell (header, footer) that every expedition inherits. Visitor mode: Persuade on the home; expedition routes are Operate and inherit the world below with restraint.
+Scope: home page and the shared shell (header, sheets on the navy frame, footer) that every route inherits. Visitor mode: Persuade on the home; expedition routes are Operate and inherit the world with restraint.
 
-Audience/job: curious visitor, often on mobile, arriving cold or from a shared link; must grasp in seconds that this is an atlas of real-data discoveries and start one in a click. Proof: the fifteen expeditions themselves, their real sources, a random discovery. No invented metrics, testimonials, or partners.
+Audience/job: curious visitor, often on mobile, arriving cold or from a shared link; must grasp in seconds that this is an atlas of real-data discoveries and start one in a click. Proof: the fifteen expeditions, their real sources, a live computed example. No invented metrics, testimonials, or partners.
 
-Direction pinned by brief: editorial cartography, discreet fantasy, contemporary scientific instruments; tokens Papel/Tinta/Musgo/Dourado/Noite/Branco; Roboto Flex for display and body (user-specified), condensed through the wdth/XTRA axes for display; author reference SensiSkin and floating-card hero compositions. No concept roll was run because the brief pins the world; image generation unavailable, so code-led.
+Direction pinned by the user (Dec 2026 redesign, replaces the paper/ink editorial-atlas world): "deixa o site com essa fonte e nesse estilo aqui tudo por favor da primeira imagem" (Trofo roofing hero), with Baseline SaaS and the ink-orbit-features component as supporting references, "usa tudo isso aqui de referencia para melhorar o design desse site". Font confirmed: Archivo, condensed. Hero subject confirmed: the drawn interactive globe.
 
 ## Direction contract
 
-THESIS: The home is the frontispiece plate of a field atlas, not a SaaS hero. It refuses headline + three icon cards + dashboard tiles; the globe and the expedition routes are the content.
+THESIS: The home is an open sky with the Earth rising from the horizon; the globe is the content and every pin is an expedition. It refuses the split hero with floating cards and the paper-plate editorial look it replaces.
 
-OWN-WORLD: Paper ground carrying a full-bleed rounded Tinta/Noite plate at page scale; hairline gold graticules, dotted routes, coordinate captions in Geist Mono only where they are measurements. Domains wear hand-coloured atlas pigments as whole fields: indigo (Universo), ochre (Planeta), fern (Natureza), oxblood (Historia), lake teal (Humanidade). Roboto Flex everywhere, display set condensed via wdth 72 / GRAD -20 / XTRA 430; Geist Mono only for measurements.
+OWN-WORLD: Deep navy frame carrying white rounded sheets; royal-blue sky gradient with stars falling to pale horizon; Archivo condensed extra-bold headlines in white on sky and navy on sheets; one sunrise-gradient pill with a round arrow end-cap for the primary action, black pills for the second; hatched grounds and corner-bracket frames for diagrams and tools; domain pigments as deep "domain skies" on headers and pale fields on cards.
 
-STORY: Visitor sees the cat cartographer perched on a living globe, reads the promise, understands each pin is an expedition with a real source, clicks Comecar uma expedicao or Surpreenda-me, or browses five domain fields below.
+STORY: Visitor reads the promise centred under the stars, sees the cat cartographer on a living globe whose pins are expeditions, starts one with the sun pill or Surpreenda-me, then scrolls the white sheet: domains, how the atlas works (live bento), a page computed now, answers to common questions, and a closing call.
 
-FIRST VIEWPORT: Floating pill header on paper. Below it, an ink plate ~86vh: left third H1 (clamp 2.6 to 5.4rem, paper), subtitle, primary paper pill CTA and outline Surpreenda-me; centre an orthographic globe ~560px with gold graticule and expedition pins, Gatlas perched on its rim; right column three stacked paper cards (featured expeditions, catalog number, mini engraving). Bottom strip inside plate: signature line and Explorar o atlas link.
+FIRST VIEWPORT: Transparent pill header over the sky (white wordmark and links, black search pill, sun pill). Centred H1 (clamp 2.8 to 6rem, two to three lines), lead, sun pill "Começar uma expedição" plus black "Surpreenda-me", a proof chip naming real sources. Below, the globe at ~115% of content width rising from the bottom edge, mascot on its crown, atmosphere glow; a row of four true figures in thin condensed numerals over the globe's base. The white sheet overlaps the hero bottom.
 
-FORM: Pinned editorial-atlas world, position 1 of 1 (brief-pinned). seed: none (unavailable)
+FORM: seed: none (pinned) "deixa o site com essa fonte e nesse estilo aqui tudo por favor da primeira imagem"
 
-Signature interaction: focusing or hovering a featured card, or pressing Surpreenda-me, rotates the globe to that expedition's pin (eased, skipped under reduced motion). Second moment: the DiscoveryStamp that lands on a successful result in every expedition.
+Signature interaction: hovering or focusing a pin labels it and clicking opens the expedition; Surpreenda-me rotates the globe to a random pin before navigating (skipped under reduced motion). Second moment: the bento's flow diagram printing atlas pages as data flows from sources through Gatlas.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

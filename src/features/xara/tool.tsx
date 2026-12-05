@@ -16,7 +16,7 @@ import { ResultActions } from "@/components/expedition/share";
 import { UF, fetchByUf, fetchHistory, fetchRanking, normalizeName, type NameByUf, type NameHistory } from "./lib";
 
 const EXAMPLES = ["Maria", "João", "Rafael", "Enzo", "Iracema", "Valentina"];
-const SCALE = ["#d7ebe8", "#a9d2cd", "#73b2ad", "#3f8a88", "#205f65"];
+const SCALE = ["#d7ebe8", "#a9d2cd", "#73b2ad", "#3f8a88", "#0b7381"];
 const fmt = (n: number) => n.toLocaleString("pt-BR");
 
 interface Result {
@@ -227,7 +227,7 @@ export default function XaraTool() {
                 unit="pessoas"
                 series={results.map((r, i) => ({
                   name: r.display,
-                  color: i === 0 ? "#205f65" : "#a3402e",
+                  color: i === 0 ? "#0b7381" : "#a3402e",
                   dashed: i === 1,
                   values: labels.map((l) => r.history.decades.find((d) => d.label === l)?.frequency ?? null),
                 }))}

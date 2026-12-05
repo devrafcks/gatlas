@@ -5,18 +5,23 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Gatlas design tokens.
- * Base: Papel, Tinta, Musgo, Dourado, Noite, Branco (guia de produto, p. 03).
- * Domain pigments follow hand-coloured atlas plates: each domain owns a pale
- * field (for surfaces) and a deep ink (for text, pins and strokes).
+ * Gatlas design tokens — "céu aberto".
+ * The site is a stack of white sheets laid on a deep navy frame; the home
+ * opens on a royal-blue sky with a globe rising from the horizon. Navy ink,
+ * a sunrise gradient for the one primary action, black pills for the second.
+ * Domain pigments keep their roles: a pale field for surfaces, a strong ink
+ * for text and pins, and a deep tone for expedition skies.
+ *
+ * Legacy names (paper, ink, gold, plate) are kept as roles so data views keep
+ * working: paper = soft surface, ink = navy, gold = sun orange, plate = night sky.
  */
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-roboto-flex), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --font-display: var(--font-roboto-flex), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-display);
 
   --color-ring: var(--ring);
@@ -36,6 +41,9 @@
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
 
+  --color-frame: var(--frame);
+  --color-frame-foreground: var(--frame-foreground);
+  --color-frame-muted: var(--frame-muted);
   --color-paper: var(--paper);
   --color-ink: var(--ink);
   --color-moss: var(--moss);
@@ -47,17 +55,25 @@
   --color-plate-foreground: var(--plate-foreground);
   --color-plate-muted: var(--plate-muted);
   --color-hairline: var(--hairline);
+  --color-pill: var(--pill);
+  --color-pill-foreground: var(--pill-foreground);
+  --color-sky: var(--sky-3);
 
   --color-universo: var(--universo);
   --color-universo-field: var(--universo-field);
+  --color-universo-deep: var(--universo-deep);
   --color-planeta: var(--planeta);
   --color-planeta-field: var(--planeta-field);
+  --color-planeta-deep: var(--planeta-deep);
   --color-natureza: var(--natureza);
   --color-natureza-field: var(--natureza-field);
+  --color-natureza-deep: var(--natureza-deep);
   --color-historia: var(--historia);
   --color-historia-field: var(--historia-field);
+  --color-historia-deep: var(--historia-deep);
   --color-humanidade: var(--humanidade);
   --color-humanidade-field: var(--humanidade-field);
+  --color-humanidade-deep: var(--humanidade-deep);
 
   --radius-sm: calc(var(--radius) * 0.5);
   --radius-md: calc(var(--radius) * 0.75);
@@ -72,92 +88,78 @@
 }
 
 :root {
-  --paper: #f5f0e4;
-  --ink: #293b33;
-  --moss: #34483d;
-  --gold: #a48a50;
-  --gold-ink: #75602f;
-  --night: #202d28;
-  --white-paper: #fffcf4;
+  --frame: #08122f;
+  --frame-foreground: #f4f6fb;
+  --frame-muted: #a9b5d4;
 
-  --background: var(--paper);
+  --paper: #f3f6fc;
+  --white-paper: #ffffff;
+  --ink: #0b1a45;
+  --moss: #1c2e66;
+  --night: #08122f;
+  --gold: #f07a1e;
+  --gold-ink: #b0500b;
+
+  --sky-0: #050c2a;
+  --sky-1: #0a1f86;
+  --sky-2: #1240d8;
+  --sky-3: #2563f5;
+  --sky-4: #6ea6ff;
+  --sky-5: #cfe3ff;
+  --sun-0: #fff0b8;
+  --sun-1: #ffc35c;
+  --sun-2: #ff7a1a;
+  --sun-3: #f05a05;
+
+  --background: #ffffff;
   --foreground: var(--ink);
-  --card: var(--white-paper);
+  --card: #ffffff;
   --card-foreground: var(--ink);
-  --popover: var(--white-paper);
+  --popover: #ffffff;
   --popover-foreground: var(--ink);
   --primary: var(--ink);
-  --primary-foreground: var(--white-paper);
-  --secondary: #ebe4d3;
+  --primary-foreground: #ffffff;
+  --secondary: #eef2fa;
   --secondary-foreground: var(--ink);
-  --muted: #ece6d7;
-  --muted-foreground: #56665c;
-  --accent: #e7dfcb;
+  --muted: #f2f5fb;
+  --muted-foreground: #4b5877;
+  --accent: #e8eefa;
   --accent-foreground: var(--ink);
-  --destructive: #a3402e;
-  --border: #ddd4bf;
-  --hairline: #d3c9b1;
-  --input: #cec3a9;
-  --ring: #8c7340;
-  --radius: 0.625rem;
+  --destructive: #c0341d;
+  --border: #e1e7f1;
+  --hairline: #d3dbea;
+  --input: #c9d2e4;
+  --ring: #2563f5;
+  --radius: 0.75rem;
+  --hatch: rgb(11 26 69 / 0.055);
+  --bracket: #b9c3d8;
 
-  --plate: #24352e;
-  --plate-foreground: #f5f0e4;
-  --plate-muted: #b8c4b6;
+  --pill: #0a0f1f;
+  --pill-foreground: #ffffff;
 
-  --universo: #2e3a66;
-  --universo-field: #dde1ef;
-  --planeta: #8f5320;
-  --planeta-field: #f1e0c3;
-  --natureza: #3d6930;
-  --natureza-field: #dde8cd;
-  --historia: #8a3b2e;
-  --historia-field: #f1d9cf;
-  --humanidade: #205f65;
-  --humanidade-field: #d1e6e3;
+  --plate: #0b1a45;
+  --plate-foreground: #f4f6fb;
+  --plate-muted: #aeb9d6;
+
+  --universo: #3a3fc0;
+  --universo-field: #ebecff;
+  --universo-deep: #12164f;
+  --planeta: #c0520b;
+  --planeta-field: #fff0e1;
+  --planeta-deep: #5a2104;
+  --natureza: #2c7a3a;
+  --natureza-field: #e4f4e3;
+  --natureza-deep: #0d3a19;
+  --historia: #b2382a;
+  --historia-field: #fde9e5;
+  --historia-deep: #4f130c;
+  --humanidade: #0b7381;
+  --humanidade-field: #ddf2f4;
+  --humanidade-deep: #06353d;
 
   color-scheme: light;
 }
 
-.dark {
-  --background: var(--night);
-  --foreground: #f1ecdf;
-  --card: #26352f;
-  --card-foreground: #f1ecdf;
-  --popover: #26352f;
-  --popover-foreground: #f1ecdf;
-  --primary: #f1ecdf;
-  --primary-foreground: var(--night);
-  --secondary: #2c3c35;
-  --secondary-foreground: #f1ecdf;
-  --muted: #2a3933;
-  --muted-foreground: #b3bdb2;
-  --accent: #314239;
-  --accent-foreground: #f1ecdf;
-  --destructive: #e48a74;
-  --border: #3a4b43;
-  --hairline: #415249;
-  --input: #4a5c53;
-  --ring: #d0b678;
-  --gold-ink: #d0b678;
-
-  --plate: #17221e;
-  --plate-foreground: #f1ecdf;
-  --plate-muted: #aab6aa;
-
-  --universo: #aeb9ec;
-  --universo-field: #2a3150;
-  --planeta: #e6b47c;
-  --planeta-field: #3d3022;
-  --natureza: #a9cf8f;
-  --natureza-field: #2a3a25;
-  --historia: #ecaa98;
-  --historia-field: #3f2a25;
-  --humanidade: #8fd0cb;
-  --humanidade-field: #1f3a3a;
-
-  color-scheme: dark;
-}
 
 @layer base {
   * {
@@ -168,23 +170,23 @@
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
     scroll-padding-top: 6rem;
+    background: var(--frame);
   }
   body {
-    @apply bg-background text-foreground;
-    caret-color: var(--gold);
+    @apply bg-frame text-foreground;
+    caret-color: var(--sun-2);
   }
   ::selection {
-    background: color-mix(in oklab, var(--gold) 38%, transparent);
-    color: var(--foreground);
+    background: color-mix(in oklab, var(--sun-1) 55%, transparent);
+    color: var(--ink);
   }
   h1,
   h2,
   h3 {
     font-family: var(--font-display);
-    font-optical-sizing: auto;
-    font-variation-settings: "wdth" 88, "GRAD" 0;
+    font-variation-settings: "wdth" 78;
     text-wrap: balance;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.02em;
   }
   p {
     text-wrap: pretty;
@@ -218,17 +220,171 @@
 }
 
 @layer components {
-  /* Paper grain: a fixed, very faint fibre texture over the page ground. */
-  .paper-grain {
-    background-image: url("/textures/paper-grain.svg");
-    background-size: 320px 320px;
+  /* A white sheet laid on the navy frame. Every page lives in one. */
+  .sheet {
+    position: relative;
+    margin-inline: 0.5rem;
+    border-radius: 1.75rem;
+    background: var(--background);
+    color: var(--foreground);
+    @media (min-width: 640px) {
+      margin-inline: 0.875rem;
+      border-radius: 2.25rem;
+    }
   }
-  .hairline-grid {
-    background-image:
-      linear-gradient(to right, color-mix(in oklab, currentColor 9%, transparent) 1px, transparent 1px),
-      linear-gradient(to bottom, color-mix(in oklab, currentColor 9%, transparent) 1px, transparent 1px);
-    background-size: 48px 48px;
+
+  /* The sky: deep navy at the zenith falling to bright blue at the horizon. */
+  .sky {
+    background:
+      url("/textures/stars.svg") top center / 900px auto repeat-x,
+      linear-gradient(
+        180deg,
+        var(--sky-0) 0%,
+        var(--sky-1) 22%,
+        var(--sky-2) 46%,
+        var(--sky-3) 64%,
+        var(--sky-4) 84%,
+        var(--sky-5) 100%
+      );
   }
+
+  /* Footer sky: deep at the top for the links, bright royal blue behind the cat. Stays AA for white text. */
+  .footer-sky {
+    background:
+      url("/textures/stars.svg") top center / 900px auto repeat-x,
+      linear-gradient(180deg, #071763 0%, #0d2a92 38%, #1840b4 70%, #2554d0 100%);
+  }
+
+  /* A night-to-blue sky that stays dark enough for white text throughout. */
+  .sky-deep {
+    background:
+      url("/textures/stars.svg") top center / 900px auto repeat-x,
+      linear-gradient(170deg, var(--sky-0) 0%, var(--sky-1) 45%, var(--sky-2) 100%);
+  }
+
+  /* Domain sky for expedition and hub headers. */
+  .domain-sky {
+    background:
+      radial-gradient(120% 90% at 85% 110%, color-mix(in oklab, var(--d-ink) 45%, transparent) 0%, transparent 60%),
+      linear-gradient(160deg, var(--d-deep) 0%, color-mix(in oklab, var(--d-deep) 55%, var(--d-ink)) 100%);
+    color: #f6f8fd;
+  }
+
+  /* Sunrise pill: the one primary action. */
+  .btn-sun {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    height: 3.25rem;
+    padding-inline: 1.5rem 0.375rem;
+    border-radius: 999px;
+    color: #1a1203;
+    font-weight: 600;
+    background: linear-gradient(90deg, #ffe3a1 0%, #ffbe63 55%, #ff9a3c 100%);
+    box-shadow: 0 2px 6px -2px rgb(8 18 47 / 0.25);
+    transition:
+      transform 0.5s var(--ease-out-expo),
+      filter 0.3s;
+  }
+  .btn-sun:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.03);
+  }
+  .btn-sun .btn-sun-dot {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 999px;
+    background: var(--sun-3);
+    color: #fff;
+    transition: transform 0.5s var(--ease-out-expo);
+  }
+  .btn-sun:hover .btn-sun-dot {
+    transform: translateX(2px) rotate(-45deg);
+  }
+  .btn-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    height: 3.25rem;
+    padding-inline: 1.4rem;
+    border-radius: 999px;
+    font-weight: 600;
+    background: var(--pill);
+    color: var(--pill-foreground);
+    transition:
+      transform 0.5s var(--ease-out-expo),
+      background-color 0.3s;
+  }
+  .btn-pill:hover {
+    transform: translateY(-2px);
+  }
+  .on-sky .btn-pill,
+  .btn-pill.on-dark {
+    background: #05081a;
+    color: #fff;
+  }
+
+  /* Hatched ground, from the ink-orbit bento. */
+  .hatch {
+    background-image: repeating-linear-gradient(135deg, var(--hatch) 0 1px, transparent 1px 10px);
+  }
+
+  /* Corner brackets: a frame drawn only at its four corners. */
+  .brackets {
+    position: relative;
+  }
+  .brackets > .bk {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border: 0 solid var(--bracket);
+    pointer-events: none;
+    transition:
+      border-color 0.3s,
+      transform 0.4s var(--ease-out-expo);
+  }
+  .brackets > .bk-tl {
+    top: -6px;
+    left: -6px;
+    border-top-width: 1.5px;
+    border-left-width: 1.5px;
+  }
+  .brackets > .bk-tr {
+    top: -6px;
+    right: -6px;
+    border-top-width: 1.5px;
+    border-right-width: 1.5px;
+  }
+  .brackets > .bk-bl {
+    bottom: -6px;
+    left: -6px;
+    border-bottom-width: 1.5px;
+    border-left-width: 1.5px;
+  }
+  .brackets > .bk-br {
+    bottom: -6px;
+    right: -6px;
+    border-bottom-width: 1.5px;
+    border-right-width: 1.5px;
+  }
+  .brackets:is(:hover, :focus-within) > .bk {
+    border-color: var(--foreground);
+  }
+  .brackets:is(:hover, :focus-within) > .bk-tl {
+    transform: translate(-3px, -3px);
+  }
+  .brackets:is(:hover, :focus-within) > .bk-tr {
+    transform: translate(3px, -3px);
+  }
+  .brackets:is(:hover, :focus-within) > .bk-bl {
+    transform: translate(-3px, 3px);
+  }
+  .brackets:is(:hover, :focus-within) > .bk-br {
+    transform: translate(3px, 3px);
+  }
+
   .dotted-rule {
     background-image: radial-gradient(circle, var(--hairline) 1px, transparent 1.4px);
     background-size: 8px 2px;
@@ -249,13 +405,16 @@
     line-height: 1.7;
   }
   .prose-atlas h2 {
-    font-size: 1.75rem;
+    font-size: 1.9rem;
+    font-weight: 750;
+    font-variation-settings: "wdth" 72;
     margin-top: 2.75rem;
     margin-bottom: 0.75rem;
-    line-height: 1.15;
+    line-height: 1.05;
   }
   .prose-atlas h3 {
-    font-size: 1.25rem;
+    font-size: 1.3rem;
+    font-weight: 700;
     margin-top: 2rem;
     margin-bottom: 0.5rem;
   }
@@ -274,12 +433,21 @@
 }
 
 @layer utilities {
-  /* Condensed display cut of Roboto Flex for large headings. */
+  /* Condensed display cut of Archivo, the voice of every headline. */
   .font-condensed {
-    font-variation-settings: "wdth" 72, "GRAD" -20, "XTRA" 430;
+    font-variation-settings: "wdth" 70;
+  }
+  /* Thin condensed numerals for figures set over images. */
+  .font-figure {
+    font-variation-settings: "wdth" 66;
+    font-weight: 300;
+    letter-spacing: -0.03em;
   }
   .text-balance {
     text-wrap: balance;
+  }
+  .text-sky-shadow {
+    text-shadow: 0 2px 24px rgb(5 12 42 / 0.35);
   }
 }
 
@@ -296,10 +464,25 @@
   60% { opacity: 1; transform: scale(0.96) rotate(-7deg); filter: blur(0); }
   100% { opacity: 1; transform: scale(1) rotate(-8deg); }
 }
-@keyframes page-turn-in {
-  from { opacity: 0; transform: translateY(10px); filter: blur(3px); }
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(14px); filter: blur(4px); }
   to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes globe-rise {
+  from { transform: translateY(12%); }
+  to { transform: none; }
 }
 @keyframes route-dash {
   to { stroke-dashoffset: -24; }
+}
+@keyframes dash-flow {
+  to { stroke-dashoffset: -14; }
+}
+@keyframes soft-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(1.35); }
+}
+@keyframes sheet-in {
+  from { opacity: 0; transform: translate(14px, -10px) rotate(4deg); }
+  to { opacity: 1; transform: none; }
 }

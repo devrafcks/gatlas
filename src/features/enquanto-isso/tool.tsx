@@ -16,11 +16,11 @@ const NOW = new Date().getFullYear();
 const FIRST = 1960;
 
 const INDICATORS = [
-  { id: "SP.POP.TOTL", label: "População", unit: "pessoas", color: "#205f65" },
-  { id: "SP.DYN.LE00.IN", label: "Expectativa de vida ao nascer", unit: "anos", color: "#3d6930" },
+  { id: "SP.POP.TOTL", label: "População", unit: "pessoas", color: "#0b7381" },
+  { id: "SP.DYN.LE00.IN", label: "Expectativa de vida ao nascer", unit: "anos", color: "#2c7a3a" },
   { id: "IT.NET.USER.ZS", label: "Pessoas usando a internet", unit: "%", color: "#5d3e6f" },
   { id: "SP.URB.TOTL.IN.ZS", label: "População urbana", unit: "%", color: "#8f5320" },
-  { id: "EG.ELC.ACCS.ZS", label: "Acesso à eletricidade", unit: "%", color: "#8a3b2e" },
+  { id: "EG.ELC.ACCS.ZS", label: "Acesso à eletricidade", unit: "%", color: "#b2382a" },
 ] as const;
 
 type IndicatorId = (typeof INDICATORS)[number]["id"];
@@ -222,7 +222,7 @@ export default function EnquantoIssoTool() {
             <ol className="relative grid gap-4 border-l border-hairline pl-5">
               {milestones.map((m) => (
                 <li key={`${m.year}-${m.title}`} className="relative">
-                  <span className="absolute top-1.5 -left-[1.6rem] size-2.5 rounded-full border-2 border-background bg-[#205f65]" aria-hidden />
+                  <span className="absolute top-1.5 -left-[1.6rem] size-2.5 rounded-full border-2 border-background bg-[#0b7381]" aria-hidden />
                   <p className="font-mono text-xs text-muted-foreground tabular">
                     {m.year} · {THEME_LABEL[m.theme]}
                   </p>

@@ -48,7 +48,7 @@ export async function renderCardPng(card: ShareCard) {
   const ctx = c.getContext("2d")!;
   await document.fonts?.ready;
   const font = getComputedStyle(document.body).fontFamily;
-  ctx.fillStyle = "#24352e";
+  ctx.fillStyle = "#0b1a45";
   ctx.fillRect(0, 0, W, H);
   ctx.strokeStyle = "rgba(245,240,228,0.08)";
   for (let x = 0; x <= W; x += 48) {
@@ -63,20 +63,20 @@ export async function renderCardPng(card: ShareCard) {
     ctx.lineTo(W, y);
     ctx.stroke();
   }
-  ctx.fillStyle = "#c9ae6e";
+  ctx.fillStyle = "#ffb547";
   ctx.font = `500 26px ${font}`;
   ctx.fillText("gatlas.", 72, 92);
-  ctx.fillStyle = "#f5f0e4";
+  ctx.fillStyle = "#f4f6fb";
   ctx.font = `600 64px ${font}`;
   wrap(ctx, card.title, 72, 200, W - 144, 72, 2);
   ctx.font = `400 30px ${font}`;
-  ctx.fillStyle = "#d9d3c2";
+  ctx.fillStyle = "#d3dbea";
   let y = 360;
   for (const line of card.lines.slice(0, 4)) {
     y = wrap(ctx, line, 72, y, W - 144, 40, 2) + 14;
   }
   ctx.font = `400 20px ${font}`;
-  ctx.fillStyle = "#aab6aa";
+  ctx.fillStyle = "#aeb9d6";
   ctx.fillText(`Fonte: ${card.source}`, 72, H - 64);
   ctx.textAlign = "right";
   ctx.fillText(SITE.url.replace(/^https?:\/\//, ""), W - 72, H - 64);
