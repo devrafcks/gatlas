@@ -35,7 +35,7 @@ Um atlas, não um dashboard. Cada página é uma expedição com narrativa, mét
 
 ## Operating Context
 
-Seis domínios permanentes, dezesseis expedições (quinze do guia + Gatélite):
+Cinco domínios permanentes, quinze expedições (catorze do guia + Gatélite). O domínio Internet e a expedição Internet Perdida foram retirados por decisão de produto em dezembro de 2026:
 
 | Domínio | Pergunta | Expedições |
 |---|---|---|
@@ -44,7 +44,6 @@ Seis domínios permanentes, dezesseis expedições (quinze do guia + Gatélite):
 | Natureza | Há vida onde você menos espera. | Selvagem |
 | História | O passado deixou pistas. | Vestígio, Fronteiras, Ontem |
 | Humanidade | O mundo através de nós. | Antes de Mim, Xará, Enquanto Isso, Frequência |
-| Internet | A memória da web. | Internet Perdida |
 
 Rotas: `/`, `/explorar`, `/atlas/[tema]`, `/atlas/[tema]/[expedicao]`, `/diario`, `/sobre`, `/fontes`, `/privacidade`. Slugs sem acento.
 
@@ -54,7 +53,7 @@ Diário local: expedições visitadas, descobertas salvas, favoritos, progresso 
 
 ## Capabilities and Constraints
 
-- Fontes externas: Open-Meteo, GBIF, Wikimedia Commons/Wikipedia, Radio Browser, USGS, IBGE Nomes, Internet Archive Wayback, Library of Congress, World Bank, CelesTrak, NASA EONET, Open Topo Data. Cálculos astronômicos locais (Astronomy Engine).
+- Fontes externas: Open-Meteo, GBIF, Wikimedia Commons/Wikipedia, Radio Browser, USGS, IBGE Nomes, Internet Archive (coleção Newspapers), World Bank, CelesTrak, NASA GIBS, NASA EONET, Open-Meteo Elevation. Cálculos astronômicos locais (Astronomy Engine).
 - Se uma fonte exige segredo, proxy ou política incompatível, ela é substituída por snapshot público com data — nunca contornada.
 - Localização manual por padrão; geolocalização só por ação explícita. Nada de localização precisa ou data de nascimento salvos por padrão.
 - Compartilhamento explícito por URL ou cartão PNG gerado no navegador, com revisão antes de copiar.
@@ -68,7 +67,7 @@ Diário local: expedições visitadas, descobertas salvas, favoritos, progresso 
 - Assinatura: "Um pequeno explorador em um mundo infinito."
 - Hero: "O mundo é maior do que a nossa curiosidade consegue alcançar." CTA principal "Começar uma expedição"; secundário "Surpreenda-me".
 - Voz: curiosa, inteligente, gentil, discretamente engraçada; nunca infantiliza. "A fantasia pertence à narrativa; a resposta pertence à evidência." Proibido abrir com "sabia que?".
-- Mascote: gato verde-escuro com órbitas; variantes temáticas (astrônomo, explorador, historiador, naturalista, filósofo, hacker) preservam silhueta, olhos e proporção.
+- Mascote: gato verde-escuro com órbitas; variantes temáticas (astrônomo, explorador, historiador, naturalista, filósofo) preservam silhueta, olhos e proporção.
 - Gatélite: nome e história preservados — "Antes de cartografar o mundo inteiro, Gatlas começou observando o céu."
 - Referência de layout dada pelo autor: shot "SensiSkin – AI-Powered Skincare Website" (Dribbble) e composições editoriais com cards flutuantes.
 
