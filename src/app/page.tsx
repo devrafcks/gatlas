@@ -125,7 +125,7 @@ export default function HomePage() {
             />
             <HeroGlobe />
           </div>
-          <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-full bg-[linear-gradient(to_top,rgb(4_10_40/0.92),rgb(4_10_40/0.9)_55%,transparent_85%)] sm:h-2/3 sm:bg-[linear-gradient(to_top,rgb(4_10_40/0.82),rgb(4_10_40/0.35)_55%,transparent)]" />
+          <div aria-hidden className="pointer-events-none absolute bottom-0 left-1/2 h-full w-screen -translate-x-1/2 bg-[linear-gradient(to_top,rgb(4_10_40/0.92),rgb(4_10_40/0.9)_55%,transparent_85%)] sm:h-2/3 sm:bg-[linear-gradient(to_top,rgb(4_10_40/0.82),rgb(4_10_40/0.35)_55%,transparent)]" />
           <dl className="absolute inset-x-0 bottom-16 z-10 mx-auto grid max-w-5xl grid-cols-2 gap-y-6 px-6 sm:bottom-20 sm:grid-cols-4">
             {FIGURES.map((f) => (
               <div key={f.label} className="pointer-events-none text-center">
