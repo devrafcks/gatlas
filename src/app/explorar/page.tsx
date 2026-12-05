@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PageIntro } from "@/components/layout/page-intro";
+import { PageIntro, PageSheet } from "@/components/layout/page-intro";
 import { ExpeditionCatalog } from "@/components/catalog/expedition-catalog";
 import { JsonLd } from "@/components/json-ld";
 import { EXPEDITIONS, expeditionHref } from "@/content/expeditions";
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 export default function ExplorarPage() {
   return (
-    <div className="px-3 sm:px-5">
+    <PageSheet>
       <PageIntro
         title="Escolha por onde começar."
         lead="Cada expedição é uma pergunta com resposta em dados públicos. Algumas consultam o mundo agora mesmo; outras calculam tudo no seu navegador."
@@ -32,6 +32,6 @@ export default function ExplorarPage() {
           hasPart: EXPEDITIONS.map((e) => ({ "@type": "WebApplication", name: e.title, url: absoluteUrl(expeditionHref(e)) })),
         }}
       />
-    </div>
+    </PageSheet>
   );
 }

@@ -40,17 +40,17 @@ export function ExpeditionCatalog() {
   const chip = (active: boolean) =>
     cn(
       "inline-flex h-9 items-center gap-1.5 rounded-full border px-3.5 text-sm transition-colors",
-      active ? "border-foreground bg-foreground text-background" : "border-border hover:border-foreground/40",
+      active ? "border-pill bg-pill font-semibold text-pill-foreground" : "border-border bg-card hover:border-foreground/40",
     );
 
   return (
-    <div className="mx-auto mt-6 max-w-[88rem]">
-      <div className="grid gap-4 rounded-3xl border border-border bg-card p-5 sm:p-6">
+    <div className="mt-3">
+      <div className="hatch grid gap-4 rounded-[1.5rem] bg-muted p-4 sm:rounded-[1.9rem] sm:p-6">
         <div className="flex flex-wrap items-center gap-3">
           <label className="relative min-w-64 flex-1">
             <span className="sr-only">Buscar expedição</span>
             <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
-            <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Buscar por tema, lugar ou curiosidade: estrelas, nomes, jornais..." className="h-11 rounded-full pl-10" />
+            <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Buscar por tema, lugar ou curiosidade: estrelas, nomes, jornais..." className="h-12 rounded-full bg-card pl-10 text-base" />
           </label>
           <button
             type="button"
@@ -88,12 +88,12 @@ export function ExpeditionCatalog() {
         </div>
       </div>
 
-      <p className="mt-6 px-1 text-sm text-muted-foreground" role="status" aria-live="polite">
+      <p className="mt-8 px-3 text-sm text-muted-foreground sm:px-6" role="status" aria-live="polite">
         {list.length === EXPEDITIONS.length ? `${list.length} expedições no atlas.` : `${list.length} de ${EXPEDITIONS.length} expedições.`}
       </p>
 
       {list.length ? (
-        <ul className="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <ul className="mt-5 grid gap-6 px-2 sm:px-4 md:grid-cols-2 xl:grid-cols-3">
           {list.map((e) => (
             <li key={e.slug}>
               <ExpeditionCard expedition={e} />

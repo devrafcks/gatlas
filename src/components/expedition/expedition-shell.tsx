@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowRight, ChevronRight, ExternalLink } from "lucide-react";
+import { ArrowRight, ExternalLink } from "lucide-react";
+import { Breadcrumbs } from "@/components/layout/page-intro";
 import { AtlasMascot } from "@/components/mascot/atlas-mascot";
 import { THEME_STYLE } from "@/components/theme-styles";
 import { JsonLd } from "@/components/json-ld";
@@ -20,62 +21,50 @@ export function ExpeditionShell({ expedition, children }: { expedition: Expediti
   const url = absoluteUrl(expeditionHref(expedition));
 
   return (
-    <article className="mx-auto max-w-[88rem] px-3 pt-6 sm:px-5">
-      <nav aria-label="Trilha" className="px-1">
-        <ol className="flex flex-wrap items-center gap-1 text-sm text-muted-foreground">
-          <li>
-            <Link href="/explorar/" className="hover:text-foreground hover:underline">
-              Atlas
-            </Link>
-          </li>
-          <ChevronRight className="size-3.5" aria-hidden />
-          <li>
-            <Link href={`/atlas/${theme.slug}/`} className="hover:text-foreground hover:underline">
-              {theme.name}
-            </Link>
-          </li>
-          <ChevronRight className="size-3.5" aria-hidden />
-          <li aria-current="page" className="text-foreground">
-            Expedição {formatNumber(expedition.id)}
-          </li>
-        </ol>
-      </nav>
-
-      <header className={cn("relative mt-4 overflow-hidden rounded-[1.75rem] px-6 pt-8 pb-6 sm:px-10 sm:pt-10", style.field)}>
-        <div className="grid items-end gap-6 md:grid-cols-[1fr_auto]">
+    <article className="sheet mt-2 px-2.5 pt-2.5 pb-16 sm:mt-3 sm:px-4 sm:pt-4 sm:pb-24">
+      <header className={cn("domain-sky relative overflow-hidden rounded-[1.5rem] px-6 pt-7 pb-6 sm:rounded-[1.9rem] sm:px-12 sm:pt-9", style.sky)}>
+        <Breadcrumbs
+          onSky
+          items={[
+            { href: "/explorar/", label: "Atlas" },
+            { href: `/atlas/${theme.slug}/`, label: theme.name },
+            { label: `Expedição ${formatNumber(expedition.id)}` },
+          ]}
+        />
+        <div className="mt-10 grid items-end gap-8 sm:mt-14 md:grid-cols-[1fr_auto]">
           <div className="max-w-3xl">
-            <h1 className="font-display text-[clamp(2.6rem,6vw,5rem)] leading-[0.95] font-semibold tracking-[-0.035em] font-condensed">
+            <h1 className="font-display text-[clamp(3rem,7.4vw,6.2rem)] leading-[0.88] font-extrabold tracking-[-0.03em] font-condensed">
               {expedition.title}
             </h1>
-            <p className={cn("mt-3 text-xl font-medium sm:text-2xl", style.text)}>{expedition.tagline}</p>
-            <p className="mt-4 max-w-2xl leading-relaxed text-foreground/80">{expedition.summary}</p>
+            <p className="mt-4 text-xl font-semibold text-white sm:text-2xl">{expedition.tagline}</p>
+            <p className="mt-3 max-w-2xl leading-relaxed text-white/90">{expedition.summary}</p>
           </div>
           <figure className="flex items-end gap-3 md:flex-col md:items-end">
-            <AtlasMascot variant={expedition.mascot} className="size-28 shrink-0 sm:size-36" />
-            <blockquote className="max-w-[16rem] rounded-2xl rounded-bl-sm bg-card px-4 py-3 text-sm leading-snug shadow-sm md:rounded-bl-2xl md:rounded-tr-sm">
+            <AtlasMascot variant={expedition.mascot} outline className="size-28 shrink-0 sm:size-36" />
+            <blockquote className="max-w-[16rem] rounded-2xl rounded-bl-sm bg-white px-4 py-3 text-sm leading-snug text-ink shadow-[0_8px_20px_-10px_rgb(0_0_0/0.5)] md:rounded-bl-2xl md:rounded-tr-sm">
               “{expedition.quote}”
             </blockquote>
           </figure>
         </div>
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-foreground/10 pt-4 text-sm">
-          <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-foreground/75">
-            <span className="flex items-center gap-1.5">
-              <style.icon className={cn("size-4", style.text)} aria-hidden /> {theme.name}
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-white/15 pt-4 text-sm">
+          <p className="flex flex-wrap items-center gap-2 text-white/90">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/12 px-3 py-1">
+              <style.icon className="size-4" aria-hidden /> {theme.name}
             </span>
-            <span>{FRESHNESS_LABEL[expedition.freshness]}</span>
-            {expedition.status === "beta" && <span className="rounded-full bg-card px-2 py-0.5 text-xs font-medium">Recorte inicial</span>}
+            <span className="rounded-full bg-white/12 px-3 py-1">{FRESHNESS_LABEL[expedition.freshness]}</span>
+            {expedition.status === "beta" && <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-ink">Recorte inicial</span>}
           </p>
           <ExpeditionActions slug={expedition.slug} />
         </div>
       </header>
 
-      <section aria-label="Ferramenta" className="mt-6">
+      <section aria-label="Ferramenta" className="hatch mt-3 rounded-[1.5rem] bg-muted p-2.5 sm:rounded-[1.9rem] sm:p-4">
         {children}
       </section>
 
-      <section aria-labelledby="metodo" className="mt-16 grid gap-10 px-1 lg:grid-cols-[1.2fr_1fr]">
+      <section aria-labelledby="metodo" className="mt-20 grid gap-12 px-3 sm:px-8 lg:grid-cols-[1.2fr_1fr]">
         <div>
-          <h2 id="metodo" className="font-display text-3xl font-semibold">
+          <h2 id="metodo" className="font-display text-[2.6rem] leading-none font-extrabold font-condensed">
             Método
           </h2>
           <div className="prose-atlas mt-4 text-foreground/85">
@@ -83,11 +72,11 @@ export function ExpeditionShell({ expedition, children }: { expedition: Expediti
           </div>
           {method?.limits.length ? (
             <>
-              <h3 className="mt-8 font-display text-xl font-semibold">O que estes dados não dizem</h3>
+              <h3 className="mt-10 font-display text-2xl font-bold font-condensed">O que estes dados não dizem</h3>
               <ul className="mt-3 grid gap-2 text-foreground/80">
                 {method.limits.map((l, i) => (
                   <li key={i} className="grid grid-cols-[1rem_1fr] gap-2 leading-relaxed">
-                    <span className="mt-[0.6rem] size-1.5 rounded-full bg-gold" aria-hidden />
+                    <span className="mt-[0.55rem] size-2 rounded-full bg-gold" aria-hidden />
                     <span>{l}</span>
                   </li>
                 ))}
@@ -96,11 +85,15 @@ export function ExpeditionShell({ expedition, children }: { expedition: Expediti
           ) : null}
         </div>
         <div>
-          <h2 className="font-display text-3xl font-semibold">Fontes</h2>
+          <h2 className="font-display text-[2.6rem] leading-none font-extrabold font-condensed">Fontes</h2>
           <ul className="mt-4 grid gap-3">
             {expedition.sources.map((s) => (
-              <li key={s.name} className="rounded-2xl border border-border bg-card p-4">
-                <a href={s.url} target="_blank" rel="noopener noreferrer" className="group inline-flex items-start gap-1.5 font-medium underline-offset-4 hover:underline">
+              <li key={s.name} className="brackets rounded-2xl border border-border bg-card p-4">
+                <span className="bk bk-tl" aria-hidden />
+                <span className="bk bk-tr" aria-hidden />
+                <span className="bk bk-bl" aria-hidden />
+                <span className="bk bk-br" aria-hidden />
+                <a href={s.url} target="_blank" rel="noopener noreferrer" className="group inline-flex items-start gap-1.5 font-semibold underline-offset-4 hover:underline">
                   {s.name}
                   <ExternalLink className="mt-1 size-3.5 shrink-0 text-muted-foreground" aria-hidden />
                   <span className="sr-only">(abre em nova aba)</span>
@@ -116,8 +109,8 @@ export function ExpeditionShell({ expedition, children }: { expedition: Expediti
         </div>
       </section>
 
-      <nav aria-labelledby="proximas" className="mt-16 px-1">
-        <h2 id="proximas" className="font-display text-3xl font-semibold">
+      <nav aria-labelledby="proximas" className="mt-20 px-3 sm:px-8">
+        <h2 id="proximas" className="font-display text-[2.6rem] leading-none font-extrabold font-condensed">
           Próxima página do atlas
         </h2>
         <ul className="mt-6 grid gap-3 md:grid-cols-2 lg:grid-cols-4">
@@ -125,13 +118,15 @@ export function ExpeditionShell({ expedition, children }: { expedition: Expediti
             const s = THEME_STYLE[e.theme];
             return (
               <li key={e.slug}>
-                <Link href={expeditionHref(e)} className={cn("group flex h-full flex-col rounded-2xl p-5 transition-transform duration-500 ease-(--ease-out-expo) hover:-translate-y-0.5", s.field)}>
-                  <span className="font-mono text-xs text-foreground/60 tabular">
+                <Link href={expeditionHref(e)} className={cn("domain-sky group flex h-full min-h-44 flex-col rounded-[1.4rem] p-5 transition-transform duration-500 ease-(--ease-out-expo) hover:-translate-y-1", s.sky)}>
+                  <span className="font-mono text-xs text-white/90 tabular">
                     {formatNumber(e.id)} · {THEME_BY_SLUG[e.theme].name}
                   </span>
-                  <span className="mt-2 font-display text-xl font-semibold">{e.title}</span>
-                  <span className="mt-1 text-sm text-foreground/75">{e.tagline}</span>
-                  <ArrowRight className="mt-auto size-4 pt-1 text-foreground/50 transition-transform group-hover:translate-x-1" aria-hidden />
+                  <span className="mt-3 font-display text-[1.9rem] leading-none font-extrabold font-condensed">{e.title}</span>
+                  <span className="mt-2 text-sm text-white/90">{e.tagline}</span>
+                  <span className="mt-auto grid size-9 place-items-center self-end rounded-full bg-white text-ink transition-transform duration-500 ease-(--ease-out-expo) group-hover:-rotate-45">
+                    <ArrowRight className="size-4" aria-hidden />
+                  </span>
                 </Link>
               </li>
             );

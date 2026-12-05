@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ExternalLink } from "lucide-react";
-import { PageIntro } from "@/components/layout/page-intro";
+import { PageIntro, PageSheet } from "@/components/layout/page-intro";
 import { THEME_STYLE } from "@/components/theme-styles";
 import { EXPEDITIONS, FRESHNESS_LABEL, expeditionHref } from "@/content/expeditions";
 import type { Expedition, SourceRef } from "@/content/types";
@@ -39,37 +39,37 @@ const RULES = [
 export default function FontesPage() {
   const sources = groupSources();
   return (
-    <div className="px-3 sm:px-5">
+    <PageSheet>
       <PageIntro
         title="Como Gatlas sabe o que sabe."
         lead="Gatlas não inventa dados. Esta é a lista completa de fontes, com licença, uso e limites. Cada expedição repete as suas no rodapé."
         mascot="historiador"
       />
 
-      <section aria-labelledby="regras" className="mx-auto mt-14 max-w-[88rem] px-1">
-        <h2 id="regras" className="font-display text-3xl font-semibold">
+      <section aria-labelledby="regras" className="mx-auto mt-14 max-w-[84rem] px-3 sm:px-8">
+        <h2 id="regras" className="font-display text-[2.6rem] leading-none font-extrabold font-condensed">
           Cinco regras do atlas
         </h2>
         <ol className="mt-6 grid gap-x-8 gap-y-6 md:grid-cols-2 xl:grid-cols-5">
           {RULES.map(([t, d], i) => (
             <li key={t} className="border-t border-hairline pt-4">
               <span className="font-mono text-xs text-muted-foreground tabular">0{i + 1}</span>
-              <p className="mt-2 font-display text-lg font-semibold">{t}</p>
+              <p className="mt-2 font-display text-xl font-bold font-condensed">{t}</p>
               <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{d}</p>
             </li>
           ))}
         </ol>
       </section>
 
-      <section aria-labelledby="lista" className="mx-auto mt-16 max-w-[88rem] px-1">
-        <h2 id="lista" className="font-display text-3xl font-semibold">
+      <section aria-labelledby="lista" className="mx-auto mt-16 max-w-[84rem] px-3 sm:px-8">
+        <h2 id="lista" className="font-display text-[2.6rem] leading-none font-extrabold font-condensed">
           {sources.length} fontes em uso
         </h2>
         <ul className="mt-6 divide-y divide-border border-y border-border">
           {sources.map(({ source, uses }) => (
             <li key={source.name} className="grid gap-3 py-5 md:grid-cols-[1.3fr_1fr_1fr] md:gap-8">
               <div>
-                <a href={source.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-start gap-1.5 font-display text-lg font-semibold underline-offset-4 hover:underline">
+                <a href={source.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-start gap-1.5 font-display text-xl font-bold font-condensed underline-offset-4 hover:underline">
                   {source.name}
                   <ExternalLink className="mt-1.5 size-3.5 shrink-0 text-muted-foreground" aria-hidden />
                   <span className="sr-only">(abre em nova aba)</span>
@@ -97,9 +97,9 @@ export default function FontesPage() {
         </ul>
       </section>
 
-      <section aria-labelledby="atualizacao" className="mx-auto mt-16 grid max-w-[88rem] gap-10 px-1 lg:grid-cols-2">
+      <section aria-labelledby="atualizacao" className="mx-auto mt-16 grid max-w-[84rem] gap-10 px-3 sm:px-8 lg:grid-cols-2">
         <div>
-          <h2 id="atualizacao" className="font-display text-3xl font-semibold">
+          <h2 id="atualizacao" className="font-display text-[2.6rem] leading-none font-extrabold font-condensed">
             Quão frescos são os dados
           </h2>
           <ul className="mt-5 grid gap-2">
@@ -112,7 +112,7 @@ export default function FontesPage() {
           </ul>
         </div>
         <div>
-          <h2 className="font-display text-3xl font-semibold">Mudanças de fonte</h2>
+          <h2 className="font-display text-[2.6rem] leading-none font-extrabold font-condensed">Mudanças de fonte</h2>
           <div className="prose-atlas mt-5 text-foreground/85">
             <p>
               A expedição Ontem foi planejada com a API Chronicling America, da Library of Congress. Durante a construção, a API passou a
@@ -133,6 +133,6 @@ export default function FontesPage() {
           </div>
         </div>
       </section>
-    </div>
+    </PageSheet>
   );
 }

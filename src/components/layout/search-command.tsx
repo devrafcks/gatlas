@@ -23,7 +23,7 @@ export function randomExpeditionHref(exclude?: string) {
   return expeditionHref(pool[Math.floor(Math.random() * pool.length)]);
 }
 
-export function SearchCommand({ compact }: { compact?: boolean }) {
+export function SearchCommand({ compact, className }: { compact?: boolean; className?: string }) {
   const [open, setOpen] = useState(false);
   const router = useRouter();
 
@@ -53,13 +53,13 @@ export function SearchCommand({ compact }: { compact?: boolean }) {
         onClick={() => setOpen(true)}
         aria-label="Buscar expedições"
         aria-keyshortcuts="Control+K /"
-        className={cn(!compact && "gap-2 px-3 text-muted-foreground")}
+        className={cn(!compact && "gap-2 px-3 text-muted-foreground", className)}
       >
         <Search />
         {!compact && (
           <>
             <span>Buscar</span>
-            <kbd className="ml-1 rounded border border-border bg-background px-1.5 font-mono text-[0.68rem] leading-5">
+            <kbd className="ml-1 rounded-md border border-current/25 px-1.5 font-mono text-[0.68rem] leading-5 opacity-80">
               Ctrl K
             </kbd>
           </>

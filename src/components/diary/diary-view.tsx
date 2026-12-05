@@ -43,12 +43,12 @@ export function DiaryView() {
 
   return (
     <div className="mx-auto mt-6 grid max-w-[88rem] gap-6">
-      <section aria-labelledby="progresso" className="grid gap-6 rounded-3xl border border-border bg-card p-6 sm:p-8 lg:grid-cols-[1fr_1.4fr]">
+      <section aria-labelledby="progresso" className="grid gap-6 rounded-[1.6rem] border border-border bg-card p-6 sm:p-8 lg:grid-cols-[1fr_1.4fr]">
         <div>
-          <h2 id="progresso" className="font-display text-2xl font-semibold">
+          <h2 id="progresso" className="font-display text-[2.2rem] leading-none font-extrabold tracking-[-0.02em] font-condensed">
             Mapa explorado
           </h2>
-          <p className="mt-4 font-display text-6xl font-semibold tabular font-condensed">
+          <p className="mt-4 font-display text-7xl font-figure tabular">
             {visitedCount}
             <span className="text-3xl text-muted-foreground">/{EXPEDITIONS.length}</span>
           </p>
@@ -86,7 +86,7 @@ export function DiaryView() {
                         title={e.title}
                         className={cn(
                           "grid size-8 place-items-center rounded-full border font-mono text-[0.7rem] tabular transition-colors",
-                          state.visited[e.slug] ? cn(s.bg, "border-transparent text-white-paper dark:text-night") : "border-foreground/20 hover:border-foreground/50",
+                          state.visited[e.slug] ? cn(s.bg, "border-transparent text-white-paper") : "border-foreground/20 hover:border-foreground/50",
                         )}
                       >
                         {formatNumber(e.id)}
@@ -103,8 +103,8 @@ export function DiaryView() {
         </ul>
       </section>
 
-      <section aria-labelledby="favoritas" className="rounded-3xl border border-border bg-card p-6 sm:p-8">
-        <h2 id="favoritas" className="font-display text-2xl font-semibold">
+      <section aria-labelledby="favoritas" className="rounded-[1.6rem] border border-border bg-card p-6 sm:p-8">
+        <h2 id="favoritas" className="font-display text-[2.2rem] leading-none font-extrabold tracking-[-0.02em] font-condensed">
           Expedições favoritas
         </h2>
         {state.favorites.length ? (
@@ -125,9 +125,9 @@ export function DiaryView() {
         )}
       </section>
 
-      <section aria-labelledby="descobertas" className="rounded-3xl border border-border bg-card p-6 sm:p-8">
+      <section aria-labelledby="descobertas" className="rounded-[1.6rem] border border-border bg-card p-6 sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 id="descobertas" className="font-display text-2xl font-semibold">
+          <h2 id="descobertas" className="font-display text-[2.2rem] leading-none font-extrabold tracking-[-0.02em] font-condensed">
             Descobertas salvas <span className="font-mono text-base text-muted-foreground tabular">({state.discoveries.length})</span>
           </h2>
           {filter && (
@@ -146,7 +146,7 @@ export function DiaryView() {
                   <button type="button" onClick={() => setFilter(d.expedition)} className={cn("w-fit text-xs font-medium hover:underline", s?.text)}>
                     {e?.title ?? d.expedition}
                   </button>
-                  <p className="mt-1.5 font-display text-lg leading-snug font-semibold">
+                  <p className="mt-1.5 font-display text-xl leading-tight font-bold font-condensed">
                     {d.href ? (
                       <Link href={d.href} className="hover:underline">
                         {d.title}
@@ -172,9 +172,9 @@ export function DiaryView() {
         )}
       </section>
 
-      <section aria-labelledby="dados" className="grid gap-6 rounded-3xl border border-border bg-card p-6 sm:p-8 lg:grid-cols-2">
+      <section aria-labelledby="dados" className="grid gap-6 rounded-[1.6rem] border border-border bg-card p-6 sm:p-8 lg:grid-cols-2">
         <div>
-          <h2 id="dados" className="font-display text-2xl font-semibold">
+          <h2 id="dados" className="font-display text-[2.2rem] leading-none font-extrabold tracking-[-0.02em] font-condensed">
             Seus dados, no seu navegador
           </h2>
           <p className="mt-3 text-muted-foreground">

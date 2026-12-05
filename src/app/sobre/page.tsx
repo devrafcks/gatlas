@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { PageIntro } from "@/components/layout/page-intro";
+import { PageIntro, PageSheet } from "@/components/layout/page-intro";
 import { AtlasMascot } from "@/components/mascot/atlas-mascot";
 import { EXPEDITIONS } from "@/content/expeditions";
 import type { MascotVariant } from "@/content/types";
@@ -34,15 +34,15 @@ const PRINCIPLES = [
 
 export default function SobrePage() {
   return (
-    <div className="px-3 sm:px-5">
+    <PageSheet>
       <PageIntro
         title="Um atlas para quem pergunta demais."
         lead={`${SITE.signature} Gatlas reúne ${EXPEDITIONS.length} expedições por dados abertos do mundo, guiadas por um gato cartógrafo que gosta de mapas, estrelas e boas perguntas.`}
         mascot="cartografo"
       />
 
-      <section aria-labelledby="ideia" className="mx-auto mt-14 grid max-w-[88rem] gap-10 px-1 lg:grid-cols-[1fr_1.2fr]">
-        <h2 id="ideia" className="font-display text-[clamp(1.9rem,3.4vw,2.9rem)] leading-[1.05] font-medium">
+      <section aria-labelledby="ideia" className="mx-auto mt-14 grid max-w-[84rem] gap-10 px-3 sm:px-8 lg:grid-cols-[1fr_1.2fr]">
+        <h2 id="ideia" className="font-display text-[clamp(1.9rem,3.4vw,2.9rem)] leading-[0.95] font-extrabold font-condensed">
           Por que um atlas de curiosidades?
         </h2>
         <div className="prose-atlas text-lg text-foreground/85">
@@ -58,8 +58,8 @@ export default function SobrePage() {
         </div>
       </section>
 
-      <section aria-labelledby="mascote" className="mx-auto mt-20 max-w-[88rem] px-1">
-        <h2 id="mascote" className="font-display text-3xl font-semibold">
+      <section aria-labelledby="mascote" className="mx-auto mt-20 max-w-[84rem] px-3 sm:px-8">
+        <h2 id="mascote" className="font-display text-[2.6rem] leading-none font-extrabold font-condensed">
           Gatlas, o gato cartógrafo
         </h2>
         <p className="mt-3 max-w-2xl text-muted-foreground">
@@ -68,36 +68,36 @@ export default function SobrePage() {
         </p>
         <ul className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-7">
           {VARIANTS.map((m) => (
-            <li key={m.v} className="flex flex-col items-center rounded-3xl bg-muted p-4 text-center">
+            <li key={m.v} className="flex flex-col items-center rounded-[1.4rem] border border-border bg-card p-4 text-center">
               <AtlasMascot variant={m.v} className="size-24" />
-              <p className="mt-3 font-display text-lg font-semibold">{m.name}</p>
+              <p className="mt-3 font-display text-xl font-bold font-condensed">{m.name}</p>
               <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{m.role}</p>
             </li>
           ))}
         </ul>
       </section>
 
-      <section aria-labelledby="principios" className="mx-auto mt-20 max-w-[88rem] px-1">
-        <h2 id="principios" className="font-display text-3xl font-semibold">
+      <section aria-labelledby="principios" className="mx-auto mt-20 max-w-[84rem] px-3 sm:px-8">
+        <h2 id="principios" className="font-display text-[2.6rem] leading-none font-extrabold font-condensed">
           Princípios
         </h2>
         <ol className="mt-6 grid gap-x-8 gap-y-6 md:grid-cols-2 xl:grid-cols-5">
           {PRINCIPLES.map(([t, d], i) => (
             <li key={t} className="border-t border-hairline pt-4">
               <span className="font-mono text-xs text-muted-foreground tabular">0{i + 1}</span>
-              <p className="mt-2 font-display text-lg font-semibold">{t}</p>
+              <p className="mt-2 font-display text-xl font-bold font-condensed">{t}</p>
               <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{d}</p>
             </li>
           ))}
         </ol>
       </section>
 
-      <section aria-labelledby="codigo" className="mx-auto mt-20 grid max-w-[88rem] gap-8 rounded-3xl bg-plate p-6 text-plate-foreground sm:p-10 md:grid-cols-[1fr_auto] md:items-center">
+      <section aria-labelledby="codigo" className="mx-auto mt-20 grid max-w-[84rem] gap-8 rounded-[1.75rem] sky-deep p-6 text-white sm:p-12 md:grid-cols-[1fr_auto] md:items-center">
         <div>
-          <h2 id="codigo" className="font-display text-[clamp(1.7rem,3vw,2.5rem)] leading-tight font-medium">
+          <h2 id="codigo" className="font-display text-[clamp(1.7rem,3vw,2.5rem)] leading-[0.95] font-extrabold font-condensed">
             Código aberto, do mapa ao gato.
           </h2>
-          <p className="mt-3 max-w-xl text-plate-muted">
+          <p className="mt-3 max-w-xl text-white/80">
             Next.js, shadcn/ui, d3-geo, Astronomy Engine e satellite.js. Licença MIT. Sugestões de expedições e correções de dados são
             bem-vindas.
           </p>
@@ -107,15 +107,15 @@ export default function SobrePage() {
             href={SITE.repo}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-12 items-center gap-2 rounded-full bg-plate-foreground px-6 font-medium text-plate transition-transform duration-500 ease-(--ease-out-expo) hover:-translate-y-0.5"
+            className="btn-pill bg-white! text-ink!"
           >
             Ver no GitHub <ArrowRight className="size-4" aria-hidden />
           </a>
-          <Link href="/fontes/" className="inline-flex h-12 items-center rounded-full border border-plate-foreground/30 px-6 font-medium hover:border-plate-foreground/70">
+          <Link href="/fontes/" className="inline-flex h-[3.25rem] items-center rounded-full border border-white/30 px-6 font-semibold hover:border-white/70">
             Fontes e licenças
           </Link>
         </div>
       </section>
-    </div>
+    </PageSheet>
   );
 }

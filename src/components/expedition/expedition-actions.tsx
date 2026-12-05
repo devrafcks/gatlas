@@ -18,9 +18,9 @@ export function ExpeditionActions({ slug }: { slug: string }) {
       size="sm"
       aria-pressed={fav}
       onClick={() => diary.toggleFavorite(slug)}
-      className="text-foreground/80"
+      className="rounded-full bg-white/12 px-3 text-white hover:bg-white/20 hover:text-white"
     >
-      <Heart className={fav ? "fill-historia text-historia" : undefined} />
+      <Heart className={fav ? "fill-white text-white" : undefined} />
       {fav ? "Nos favoritos" : "Favoritar"}
     </Button>
   );

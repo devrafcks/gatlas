@@ -4,6 +4,18 @@ import { useMemo } from "react";
 import { useSearchParams } from "next/navigation";
 import { cn } from "@/lib/utils";
 
+/** Corner brackets for a .brackets frame (from the ink-orbit bento). */
+export function Corners() {
+  return (
+    <>
+      <span className="bk bk-tl" aria-hidden />
+      <span className="bk bk-tr" aria-hidden />
+      <span className="bk bk-bl" aria-hidden />
+      <span className="bk bk-br" aria-hidden />
+    </>
+  );
+}
+
 /** Side panel for inputs, main area for results. Stacks on mobile. */
 export function ToolLayout({
   aside,
@@ -18,7 +30,10 @@ export function ToolLayout({
 }) {
   return (
     <div className={cn("grid items-start gap-4", wide ? "lg:grid-cols-[20rem_1fr]" : "lg:grid-cols-[22rem_1fr]", className)}>
-      <aside className="grid gap-5 rounded-3xl border border-border bg-card p-5 sm:p-6 lg:sticky lg:top-24">{aside}</aside>
+      <aside className="brackets grid gap-5 rounded-[1.25rem] border border-border bg-card p-5 sm:p-6 lg:sticky lg:top-24">
+        <Corners />
+        {aside}
+      </aside>
       <div className="grid min-w-0 gap-4">{children}</div>
     </div>
   );
@@ -26,10 +41,11 @@ export function ToolLayout({
 
 export function Panel({ children, className, title, actions }: { children: React.ReactNode; className?: string; title?: string; actions?: React.ReactNode }) {
   return (
-    <section className={cn("rounded-3xl border border-border bg-card p-5 sm:p-6", className)}>
+    <section className={cn("brackets rounded-[1.25rem] border border-border bg-card p-5 sm:p-6", className)}>
+      <Corners />
       {(title || actions) && (
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          {title && <h2 className="font-display text-xl font-semibold">{title}</h2>}
+          {title && <h2 className="font-display text-2xl leading-tight font-bold font-condensed">{title}</h2>}
           {actions}
         </div>
       )}
@@ -41,7 +57,7 @@ export function Panel({ children, className, title, actions }: { children: React
 export function Field({ label, htmlFor, hint, children }: { label: string; htmlFor?: string; hint?: string; children: React.ReactNode }) {
   return (
     <div className="grid gap-1.5">
-      <label htmlFor={htmlFor} className="text-sm font-medium">
+      <label htmlFor={htmlFor} className="text-sm font-semibold">
         {label}
       </label>
       {children}

@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ChevronRight } from "lucide-react";
-import { AtlasMascot } from "@/components/mascot/atlas-mascot";
+import { PageIntro, PageSheet } from "@/components/layout/page-intro";
 import { ExpeditionCard } from "@/components/catalog/expedition-card";
 import { THEME_STYLE } from "@/components/theme-styles";
 import { JsonLd } from "@/components/json-ld";
@@ -39,37 +38,22 @@ export default async function ThemePage({ params }: PageProps<"/atlas/[tema]">) 
   const others = THEMES.filter((t) => t.slug !== theme.slug);
 
   return (
-    <div className="mx-auto max-w-[88rem] px-3 pt-6 sm:px-5">
-      <nav aria-label="Trilha" className="px-1">
-        <ol className="flex items-center gap-1 text-sm text-muted-foreground">
-          <li>
-            <Link href="/explorar/" className="hover:text-foreground hover:underline">
-              Atlas
-            </Link>
-          </li>
-          <ChevronRight className="size-3.5" aria-hidden />
-          <li aria-current="page" className="text-foreground">
-            {theme.name}
-          </li>
-        </ol>
-      </nav>
+    <PageSheet>
+      <PageIntro
+        title={theme.name}
+        sky={style.sky}
+        mascot={theme.mascot}
+        crumbs={[{ href: "/explorar/", label: "Atlas" }, { label: theme.name }]}
+      >
+        <p className="mt-4 text-2xl font-semibold sm:text-3xl">{theme.question}</p>
+        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-white/90">{theme.description}</p>
+        <p className="mt-6 inline-flex items-center gap-2 rounded-full bg-white/12 px-3.5 py-1.5 text-sm text-white/90">
+          <style.icon className="size-4" aria-hidden />
+          {list.length} {list.length === 1 ? "expedição neste domínio" : "expedições neste domínio"}
+        </p>
+      </PageIntro>
 
-      <header className={cn("relative mt-4 overflow-hidden rounded-[1.75rem] px-6 py-10 sm:px-10 sm:py-14", style.field)}>
-        <div className="grid items-end gap-8 md:grid-cols-[1fr_auto]">
-          <div className="max-w-3xl">
-            <h1 className="font-display text-[clamp(3rem,7vw,6rem)] leading-[0.92] font-semibold tracking-[-0.04em] font-condensed">{theme.name}</h1>
-            <p className={cn("mt-3 text-2xl font-medium", style.text)}>{theme.question}</p>
-            <p className="mt-4 max-w-2xl text-lg leading-relaxed text-foreground/80">{theme.description}</p>
-            <p className="mt-6 flex items-center gap-2 text-sm text-foreground/70">
-              <style.icon className={cn("size-4", style.text)} aria-hidden />
-              {list.length} {list.length === 1 ? "expedição neste domínio" : "expedições neste domínio"}
-            </p>
-          </div>
-          <AtlasMascot variant={theme.mascot} className="size-32 sm:size-44" />
-        </div>
-      </header>
-
-      <ul className={cn("mt-6 grid gap-4", list.length > 1 ? "md:grid-cols-2 xl:grid-cols-3" : "max-w-xl")}>
+      <ul className={cn("mt-10 grid gap-6 px-2 sm:px-4", list.length > 1 ? "md:grid-cols-2 xl:grid-cols-3" : "max-w-xl")}>
         {list.map((e) => (
           <li key={e.slug}>
             <ExpeditionCard expedition={e} showTheme={false} />
@@ -77,8 +61,8 @@ export default async function ThemePage({ params }: PageProps<"/atlas/[tema]">) 
         ))}
       </ul>
 
-      <nav aria-labelledby="outros" className="mt-20 px-1">
-        <h2 id="outros" className="font-display text-3xl font-semibold">
+      <nav aria-labelledby="outros" className="mt-24 px-3 sm:px-8">
+        <h2 id="outros" className="font-display text-[2.6rem] leading-none font-extrabold font-condensed">
           Outros domínios do atlas
         </h2>
         <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
@@ -86,10 +70,10 @@ export default async function ThemePage({ params }: PageProps<"/atlas/[tema]">) 
             const s = THEME_STYLE[t.slug];
             return (
               <li key={t.slug}>
-                <Link href={`/atlas/${t.slug}/`} className={cn("group flex h-full flex-col gap-2 rounded-2xl p-5 transition-transform duration-500 ease-(--ease-out-expo) hover:-translate-y-0.5", s.field)}>
-                  <s.icon className={cn("size-5", s.text)} aria-hidden />
-                  <span className="font-display text-xl font-semibold">{t.name}</span>
-                  <span className="text-sm text-foreground/75">{t.question}</span>
+                <Link href={`/atlas/${t.slug}/`} className={cn("domain-sky group flex h-full min-h-40 flex-col gap-2 rounded-[1.4rem] p-5 transition-transform duration-500 ease-(--ease-out-expo) hover:-translate-y-1", s.sky)}>
+                  <s.icon className="size-5 text-white/90" aria-hidden />
+                  <span className="mt-auto font-display text-[1.9rem] leading-none font-extrabold font-condensed">{t.name}</span>
+                  <span className="text-sm text-white/90">{t.question}</span>
                 </Link>
               </li>
             );
@@ -118,6 +102,6 @@ export default async function ThemePage({ params }: PageProps<"/atlas/[tema]">) 
           },
         ]}
       />
-    </div>
+    </PageSheet>
   );
 }

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PageIntro } from "@/components/layout/page-intro";
+import { PageIntro, PageSheet } from "@/components/layout/page-intro";
 import { DiaryView } from "@/components/diary/diary-view";
 import { socialMeta } from "@/lib/site";
 
@@ -13,13 +13,13 @@ export const metadata: Metadata = {
 
 export default function DiarioPage() {
   return (
-    <div className="px-3 sm:px-5">
+    <PageSheet>
       <PageIntro
         title="Seu diário de expedições."
         lead="Tudo o que você visitou, favoritou e salvou fica aqui, neste navegador. Nenhuma conta, nenhum servidor."
         mascot="cartografo"
       />
       <DiaryView />
-    </div>
+    </PageSheet>
   );
 }

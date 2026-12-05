@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PageIntro } from "@/components/layout/page-intro";
+import { PageIntro, PageSheet } from "@/components/layout/page-intro";
 import { socialMeta } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -28,7 +28,7 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
           O <Link href="/diario/">diário</Link> guarda expedições visitadas, favoritas e descobertas salvas no armazenamento local do navegador
           (localStorage). Você pode exportar, importar ou apagar tudo a qualquer momento.
         </p>
-        <p>O histórico de rádios da expedição Frequência só é gravado se você ligar essa opção. A preferência de tema claro ou escuro também fica no navegador.</p>
+        <p>O histórico de rádios da expedição Frequência só é gravado se você ligar essa opção.</p>
       </>
     ),
   },
@@ -43,6 +43,16 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
         </p>
         <p>Algumas expedições exibem imagens, quadros ou áudio servidos pelos próprios acervos (Wikimedia Commons, Internet Archive, NASA, emissoras de rádio).</p>
       </>
+    ),
+  },
+  {
+    title: "Painel de acessibilidade",
+    body: (
+      <p>
+        O botão de acessibilidade (SeeB) amplia texto, aumenta contraste, lê em voz alta e simula daltonismo. Ele é carregado de
+        seeb-widget.pages.dev, busca a fonte Atkinson Hyperlegible no Google Fonts e guarda suas escolhas apenas no localStorage. Não
+        coleta dados nem faz rastreamento.
+      </p>
     ),
   },
   {
@@ -80,17 +90,17 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
 
 export default function PrivacidadePage() {
   return (
-    <div className="px-3 sm:px-5">
+    <PageSheet>
       <PageIntro title="Privacidade, sem letras miúdas." lead="Curiosidade não deveria custar seus dados. Isto é tudo o que acontece com o que você faz no Gatlas." mascot="cartografo" />
-      <div className="mx-auto mt-14 grid max-w-[88rem] gap-x-16 gap-y-10 px-1 md:grid-cols-2">
+      <div className="mx-auto mt-14 grid max-w-[84rem] gap-x-16 gap-y-10 px-3 sm:px-8 md:grid-cols-2">
         {SECTIONS.map((s) => (
           <section key={s.title} className="border-t border-hairline pt-5">
-            <h2 className="font-display text-2xl font-semibold">{s.title}</h2>
+            <h2 className="font-display text-3xl leading-none font-bold font-condensed">{s.title}</h2>
             <div className="prose-atlas mt-3 text-foreground/85">{s.body}</div>
           </section>
         ))}
       </div>
-      <p className="mx-auto mt-12 max-w-[88rem] px-1 text-sm text-muted-foreground">Última revisão: dezembro de 2026.</p>
-    </div>
+      <p className="mx-auto mt-12 max-w-[84rem] px-3 sm:px-8 text-sm text-muted-foreground">Última revisão: dezembro de 2026.</p>
+    </PageSheet>
   );
 }
