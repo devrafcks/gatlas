@@ -15,7 +15,7 @@ import { diary, useDiary, useLocalList } from "@/lib/diary";
 import countryNames from "@/content/geo/country-names.json";
 import { cn } from "@/lib/utils";
 
-const SERVERS = ["https://de1.api.radio-browser.info", "https://fi1.api.radio-browser.info", "https://de2.api.radio-browser.info"];
+const SERVERS = ["https://de1.api.radio-browser.info", "https://de2.api.radio-browser.info", "https://all.api.radio-browser.info"];
 
 interface Station {
   stationuuid: string;

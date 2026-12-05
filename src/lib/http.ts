@@ -11,6 +11,8 @@ export class SourceError extends Error {
     public kind: SourceErrorKind,
     message: string,
     public status?: number,
+    /** Seconds the source asked us to wait (Retry-After), when it said. */
+    public retryAfter?: number,
   ) {
     super(message);
     this.name = "SourceError";
@@ -36,14 +38,41 @@ interface FetchOptions {
 const memory = new Map<string, { at: number; value: unknown }>();
 const TTL = 10 * 60 * 1000;
 
+/** Longest Retry-After we are willing to sit through before giving up. */
+const MAX_RETRY_AFTER_S = 8;
+
 function wait(ms: number, signal?: AbortSignal) {
   return new Promise<void>((resolve, reject) => {
-    const t = setTimeout(resolve, ms);
-    signal?.addEventListener("abort", () => {
+    if (signal?.aborted) return reject(new SourceError("aborted", "Consulta cancelada."));
+    const onAbort = () => {
       clearTimeout(t);
       reject(new SourceError("aborted", "Consulta cancelada."));
-    });
+    };
+    const t = setTimeout(() => {
+      signal?.removeEventListener("abort", onAbort);
+      resolve();
+    }, ms);
+    signal?.addEventListener("abort", onAbort, { once: true });
   });
+}
+
+/** Retry-After is either delay-seconds or an HTTP date. */
+function retryAfterSeconds(res: Response) {
+  const raw = res.headers.get("retry-after");
+  if (!raw) return undefined;
+  const n = Number(raw);
+  if (Number.isFinite(n)) return Math.max(0, n);
+  const at = Date.parse(raw);
+  return Number.isNaN(at) ? undefined : Math.max(0, (at - Date.now()) / 1000);
+}
+
+/** Worth asking again: the network, a timeout, a 5xx, 408, or a short 429. */
+function retryable(err: unknown) {
+  if (!(err instanceof SourceError)) return true;
+  if (err.kind === "timeout") return true;
+  if (err.kind === "rate-limit") return err.retryAfter !== undefined && err.retryAfter <= MAX_RETRY_AFTER_S;
+  if (err.kind !== "network") return false;
+  return err.status === undefined || err.status === 408 || err.status >= 500;
 }
 
 async function once(url: string, opts: FetchOptions, parse: "json" | "text") {
@@ -53,7 +82,8 @@ async function once(url: string, opts: FetchOptions, parse: "json" | "text") {
   opts.signal?.addEventListener("abort", onAbort);
   try {
     const res = await fetch(url, { ...opts.init, signal: controller.signal });
-    if (res.status === 429) throw new SourceError("rate-limit", "A fonte pediu uma pausa nas consultas.", 429);
+    if (res.status === 429 || (res.status === 503 && res.headers.has("retry-after")))
+      throw new SourceError("rate-limit", "A fonte pediu uma pausa nas consultas.", res.status, retryAfterSeconds(res));
     if (res.status === 404) throw new SourceError("coverage", "A fonte não tem registros para esta consulta.", 404);
     if (!res.ok) throw new SourceError("network", `A fonte respondeu com erro ${res.status}.`, res.status);
     try {
@@ -88,9 +118,9 @@ async function request<T>(url: string, opts: FetchOptions, parse: "json" | "text
       return value;
     } catch (err) {
       lastError = err;
-      const kind = err instanceof SourceError ? err.kind : "network";
-      if (kind === "aborted" || kind === "coverage" || kind === "format") break;
-      if (attempt < retries) await wait(600 * 2 ** attempt + Math.random() * 300, opts.signal);
+      if (attempt >= retries || !retryable(err)) break;
+      const asked = err instanceof SourceError ? err.retryAfter : undefined;
+      await wait(asked !== undefined ? asked * 1000 + 200 : 600 * 2 ** attempt + Math.random() * 300, opts.signal);
     }
   }
   throw lastError;
@@ -113,8 +143,11 @@ export function errorMessage(err: unknown) {
     switch (err.kind) {
       case "timeout":
         return "Este mapa está temporariamente indisponível: a fonte demorou demais. Tente novamente.";
-      case "rate-limit":
+      case "rate-limit": {
+        const s = err.retryAfter;
+        if (s && s >= 90) return `A fonte pediu uma pausa de cerca de ${Math.ceil(s / 60)} minutos. Tente novamente depois.`;
         return "A fonte pediu uma pausa. Espere alguns segundos e tente novamente.";
+      }
       case "coverage":
         return "Ainda não encontramos registros por aqui. Tente outra região ou período.";
       case "format":
