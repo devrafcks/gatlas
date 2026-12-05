@@ -1,7 +1,7 @@
 export const SITE = {
   name: "Gatlas",
   wordmark: "gatlas.",
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://gatlas.vercel.app").replace(/\/$/, ""),
+  url: "https://gatlas-explorer.vercel.app",
   title: "Gatlas — Um pequeno explorador em um mundo infinito",
   description:
     "Atlas interativo de descobertas com dados reais: o céu de qualquer data, terremotos agora, o outro lado da Terra, a geografia do seu nome e mais 11 expedições guiadas por um gato cartógrafo.",

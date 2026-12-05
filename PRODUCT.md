@@ -14,7 +14,7 @@ web
 - Next.js (App Router, TypeScript) com `output: "export"`: site 100% estático.
 - shadcn/ui (Radix + Tailwind CSS v4) como base de componentes, não como identidade.
 - Sem autenticação, sem banco de dados, sem back-end próprio. Toda consulta a dados externos acontece no navegador, contra APIs públicas com CORS.
-- Hospedagem: Vercel, URL canônica `https://gatlas.vercel.app` (sobrescrevível por `NEXT_PUBLIC_SITE_URL`).
+- Hospedagem: Vercel, URL canônica `https://gatlas-explorer.vercel.app`, fixa em `src/lib/site.ts`.
 - Bibliotecas adicionais são escolhas de implementação, registradas em [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Users

@@ -9,7 +9,7 @@
 <p>Atlas interativo de curiosidades com dados reais: o céu de qualquer data, terremotos agora, o outro lado da Terra, a geografia do seu nome e mais 11 expedições, guiadas por um gato cartógrafo.</p>
 
 <p>
-  <a href="https://gatlas.vercel.app"><img alt="Site" src="https://img.shields.io/badge/site-gatlas.vercel.app-0B1A45?style=flat-square" /></a>
+  <a href="https://gatlas-explorer.vercel.app"><img alt="Site" src="https://img.shields.io/badge/site-gatlas--explorer.vercel.app-0B1A45?style=flat-square" /></a>
   <img alt="Next.js 16" src="https://img.shields.io/badge/Next.js-16-0B1A45?style=flat-square&logo=nextdotjs&logoColor=white" />
   <img alt="React 19" src="https://img.shields.io/badge/React-19-0B1A45?style=flat-square&logo=react&logoColor=white" />
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-strict-0B1A45?style=flat-square&logo=typescript&logoColor=white" />
@@ -107,11 +107,7 @@ Abra http://localhost:3000.
 
 `npm run assets` e `npm run screenshots` usam o Microsoft Edge ou Google Chrome instalado (via `playwright-core`, sem baixar navegador).
 
-### Variáveis de ambiente
-
-| Variável | Padrão | Uso |
-| --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | `https://gatlas.vercel.app` | URL canônica, sitemap e Open Graph |
+Não há variáveis de ambiente. A URL canônica (`https://gatlas-explorer.vercel.app`), usada no sitemap e no Open Graph, fica em `src/lib/site.ts`.
 
 ## Estrutura
 

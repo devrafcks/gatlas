@@ -71,7 +71,7 @@ O painel de acessibilidade SeeB entra pelo `next/script` no layout raiz. Ele apl
 npm run build   # gera out/
 ```
 
-A Vercel detecta o export estático. A URL canônica vem de `NEXT_PUBLIC_SITE_URL` (padrão `https://gatlas.vercel.app`).
+A Vercel detecta o export estático. A URL canônica `https://gatlas-explorer.vercel.app` está fixa em `src/lib/site.ts`; não há variáveis de ambiente.
 
 ### satellite.js fixado em 6.x
 
