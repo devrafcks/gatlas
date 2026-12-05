@@ -61,7 +61,9 @@ Para adicionar uma expedição: crie a entrada em `expeditions.ts` e `methods.ts
 
 ## Design
 
-Tokens, tipografia (Roboto Flex com eixos `wdth`, `GRAD`, `XTRA`, `opsz`; Geist Mono para dados) e pigmentos por domínio estão em `src/app/globals.css` e documentados em `DESIGN.md`. O tema escuro é um "observatório noturno" com os mesmos papéis de cor.
+Tokens, tipografia (Archivo com eixo `wdth`, em cortes condensados para títulos; Geist Mono para medidas) e céus por domínio estão em `src/app/globals.css` e documentados em `DESIGN.md`. O site tem só tema claro: céu azul, moldura azul-marinho e folhas brancas.
+
+O painel de acessibilidade SeeB entra pelo `next/script` no layout raiz. Ele aplica seus filtros em `#seeb-content-wrapper` e, se esse elemento não existir, cria um e move para dentro os filhos do `<body>`. Como o `<body>` pertence ao React, isso quebra a navegação (`removeChild`/`insertBefore`). Por isso o layout já renderiza `<div id="seeb-content-wrapper">` em volta de todo o app: o widget o encontra e não move nada.
 
 ## Build e deploy
 

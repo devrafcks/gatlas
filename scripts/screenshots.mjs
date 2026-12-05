@@ -16,12 +16,12 @@ const dir = join(fileURLToPath(new URL("..", import.meta.url)), "docs", "screens
 const PORT = 4317;
 const SHOTS = [
   { name: "home", path: "/", wait: 2500 },
-  { name: "home-dark", path: "/", dark: true, wait: 2500 },
   { name: "explorar", path: "/explorar/" },
   { name: "antipoda", path: "/atlas/planeta/antipoda/", wait: 4000 },
   { name: "pulso", path: "/atlas/planeta/pulso/", wait: 5000 },
   { name: "mesmo-ceu", path: "/atlas/universo/mesmo-ceu/?data=1969-07-20&hora=22:00", wait: 3000 },
   { name: "gatelite", path: "/atlas/universo/gatelite/", wait: 6000 },
+  { name: "rodape", path: "/sobre/", footer: true, wait: 1500 },
   { name: "mobile", path: "/", mobile: true, wait: 2500 },
 ];
 
@@ -42,12 +42,12 @@ for (const s of SHOTS) {
   const ctx = await browser.newContext({
     viewport: s.mobile ? { width: 390, height: 844 } : { width: 1440, height: 900 },
     deviceScaleFactor: s.mobile ? 2 : 1,
-    colorScheme: s.dark ? "dark" : "light",
+    colorScheme: "light",
     reducedMotion: "reduce",
   });
   const page = await ctx.newPage();
-  await page.addInitScript((dark) => localStorage.setItem("theme", dark ? "dark" : "light"), !!s.dark);
   await page.goto(`http://localhost:${PORT}${s.path}`, { waitUntil: "networkidle", timeout: 60000 }).catch(() => undefined);
+  if (s.footer) await page.evaluate(() => document.querySelector("footer")?.scrollIntoView({ block: "end" }));
   await page.waitForTimeout(s.wait ?? 1500);
   const file = join(dir, `${s.name}.png`);
   await page.screenshot({ path: file, fullPage: false });

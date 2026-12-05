@@ -9,15 +9,15 @@
 <p>Atlas interativo de curiosidades com dados reais: o céu de qualquer data, terremotos agora, o outro lado da Terra, a geografia do seu nome e mais 11 expedições, guiadas por um gato cartógrafo.</p>
 
 <p>
-  <a href="https://gatlas.vercel.app"><img alt="Site" src="https://img.shields.io/badge/site-gatlas.vercel.app-34483D?style=flat-square" /></a>
-  <img alt="Next.js 16" src="https://img.shields.io/badge/Next.js-16-293B33?style=flat-square&logo=nextdotjs&logoColor=white" />
-  <img alt="React 19" src="https://img.shields.io/badge/React-19-293B33?style=flat-square&logo=react&logoColor=white" />
-  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-strict-293B33?style=flat-square&logo=typescript&logoColor=white" />
-  <img alt="Tailwind CSS 4" src="https://img.shields.io/badge/Tailwind_CSS-4-293B33?style=flat-square&logo=tailwindcss&logoColor=white" />
-  <img alt="shadcn/ui" src="https://img.shields.io/badge/shadcn%2Fui-base--nova-293B33?style=flat-square" />
-  <img alt="Static export" src="https://img.shields.io/badge/deploy-static_export-A48A50?style=flat-square" />
-  <img alt="WCAG 2.2 AA" src="https://img.shields.io/badge/WCAG-2.2_AA-A48A50?style=flat-square" />
-  <a href="LICENSE"><img alt="Licença MIT" src="https://img.shields.io/badge/licen%C3%A7a-MIT-A48A50?style=flat-square" /></a>
+  <a href="https://gatlas.vercel.app"><img alt="Site" src="https://img.shields.io/badge/site-gatlas.vercel.app-0B1A45?style=flat-square" /></a>
+  <img alt="Next.js 16" src="https://img.shields.io/badge/Next.js-16-0B1A45?style=flat-square&logo=nextdotjs&logoColor=white" />
+  <img alt="React 19" src="https://img.shields.io/badge/React-19-0B1A45?style=flat-square&logo=react&logoColor=white" />
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-strict-0B1A45?style=flat-square&logo=typescript&logoColor=white" />
+  <img alt="Tailwind CSS 4" src="https://img.shields.io/badge/Tailwind_CSS-4-0B1A45?style=flat-square&logo=tailwindcss&logoColor=white" />
+  <img alt="shadcn/ui" src="https://img.shields.io/badge/shadcn%2Fui-base--nova-0B1A45?style=flat-square" />
+  <img alt="Static export" src="https://img.shields.io/badge/deploy-static_export-F07A1E?style=flat-square" />
+  <img alt="WCAG 2.2 AA" src="https://img.shields.io/badge/WCAG-2.2_AA-F07A1E?style=flat-square" />
+  <a href="LICENSE"><img alt="Licença MIT" src="https://img.shields.io/badge/licen%C3%A7a-MIT-F07A1E?style=flat-square" /></a>
 </p>
 
 </div>
@@ -54,8 +54,20 @@ Gatlas transforma dados públicos sobre o céu, a Terra, a vida e a memória hum
 - Diário local com expedições visitadas, favoritas e descobertas salvas, exportação e importação em JSON.
 - Compartilhamento por link reprodutível (parâmetros pessoais fora por padrão) e cartão PNG gerado no navegador.
 - Pôster do céu em PNG ou SVG na expedição Mesmo Céu.
-- Busca global com `Ctrl+K` ou `/`, tema claro e "observatório noturno", movimento reduzido respeitado.
+- Busca global com `Ctrl+K` ou `/`, movimento reduzido respeitado.
+- Painel de acessibilidade SeeB em todas as páginas: texto ampliado, espaçamento, contraste alto, leitor de voz, guia de leitura e filtros de daltonismo.
 - SEO orgânico completo: metadados por página, Open Graph com imagem própria para cada expedição e domínio, JSON-LD (`WebSite`, `Organization`, `CollectionPage`, `BreadcrumbList`, `WebApplication`), `sitemap.xml`, `robots.txt`, manifest e ícones.
+
+## Design
+
+Um céu aberto com a Terra nascendo. A página inicial abre num céu azul estrelado, com uma manchete condensada e centralizada, o botão de sol (gradiente laranja com ponta redonda) e um globo desenhado que gira com o arraste. Os pinos do globo levam às expedições. O conteúdo fica em folhas brancas arredondadas sobre uma moldura azul-marinho, e cada domínio tem seu próprio céu.
+
+- **Tipografia:** Archivo em cortes condensados (eixo `wdth`) para títulos e números, Archivo normal para o texto, Geist Mono só para medidas.
+- **Cor:** azul-marinho `#0B1A45` para texto e moldura, laranja-sol `#F07A1E` para ação, e um par de tons por domínio (Universo índigo, Planeta laranja queimado, Natureza verde, História vermelho, Humanidade petróleo). Só tema claro, com contraste AA.
+- **Componentes:** cartões com cantos em colchete, área de ferramenta hachurada, bento "Do dado aberto à página do atlas" com diagramas vivos (fluxo das fontes, cálculo no navegador, duração do dia ao longo do ano) e FAQ em duas colunas.
+- **Rodapé:** um Gatlas gigante sobe da borda inferior. Os olhos seguem o cursor, piscam e passeiam quando ninguém mexe no mouse; a palavra "gatlas." vira névoa ao passar o mouse; o convite para começar uma expedição fica na barriga do gato.
+
+Detalhes, tokens e regras em [DESIGN.md](DESIGN.md).
 
 ## Stack
 
@@ -63,7 +75,8 @@ Gatlas transforma dados públicos sobre o céu, a Terra, a vida e a memória hum
 | --- | --- |
 | Framework | Next.js 16 (App Router, `output: "export"`) |
 | UI | React 19, shadcn/ui (base-nova sobre Base UI), Tailwind CSS 4, lucide-react |
-| Tipografia | Roboto Flex (eixos `wdth`, `GRAD`, `XTRA`, `opsz`), Geist Mono para dados |
+| Tipografia | Archivo (eixo `wdth`, cortes condensados para títulos), Geist Mono para medidas |
+| Acessibilidade | Painel SeeB (`seeb-widget.pages.dev`) para ampliar texto, contraste, leitor de voz e filtros de daltonismo |
 | Mapas e cálculo | d3-geo, topojson-client, astronomy-engine, satellite.js |
 | Qualidade | TypeScript estrito, ESLint (regras do React Compiler) |
 | Deploy | Vercel, export estático |
@@ -109,6 +122,9 @@ src/
     atlas/[tema]/[expedicao]/  página de expedição
   content/                domínios, expedições, métodos e limites
   features/<slug>/        ferramenta de cada expedição
+  components/home/        hero com globo, momento do Sol e da Lua
+  components/layout/      cabeçalho, rodapé com o gato, folhas e faixas de céu
+  components/ui/          shadcn/ui e o bento de diagramas vivos
   components/expedition/  mapas, gráficos, estados de dados, compartilhamento
   components/mascot/      sprite SVG do Gatlas
   lib/                    http, geodésia, datas, astronomia, diário
@@ -141,11 +157,11 @@ Sugestões de expedições, correções de dados e melhorias de acessibilidade s
 ## Capturas
 
 <p align="center">
-  <img src="docs/screenshots/home.png" alt="Página inicial do Gatlas com o globo e as expedições em destaque" width="100%" />
+  <img src="docs/screenshots/home.png" alt="Página inicial do Gatlas: céu estrelado, manchete condensada e o globo nascendo" width="100%" />
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/home-dark.png" alt="Página inicial no tema observatório noturno" width="100%" />
+  <img src="docs/screenshots/rodape.png" alt="Rodapé com o Gatlas gigante, olhos que seguem o cursor e o convite para começar uma expedição" width="100%" />
 </p>
 
 <table>
