@@ -1,48 +1,42 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
-import { Search, Shuffle, BookMarked, Compass } from "lucide-react";
-import {
-  CommandDialog,
-  CommandEmpty,
-  CommandGroup,
-  CommandInput,
-  CommandItem,
-  CommandList,
-  CommandSeparator,
-} from "@/components/ui/command";
+import dynamic from "next/dynamic";
+import { Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { EXPEDITIONS, expeditionHref, formatNumber } from "@/content/expeditions";
-import { THEMES } from "@/content/themes";
-import { THEME_STYLE } from "@/components/theme-styles";
 import { cn } from "@/lib/utils";
 
-export function randomExpeditionHref(exclude?: string) {
-  const pool = EXPEDITIONS.filter((e) => e.slug !== exclude);
-  return expeditionHref(pool[Math.floor(Math.random() * pool.length)]);
-}
+export { randomExpeditionHref } from "./random-expedition";
 
+const loadDialog = () => import("./search-dialog");
+const SearchDialog = dynamic(loadDialog, { ssr: false });
+
+/**
+ * The search button. The palette (cmdk, the dialog and the full expedition
+ * list) is fetched on first intent: hover, focus or the shortcut.
+ */
 export function SearchCommand({ compact, className }: { compact?: boolean; className?: string }) {
   const [open, setOpen] = useState(false);
-  const router = useRouter();
+  const [wanted, setWanted] = useState(false);
 
   useEffect(() => {
+    // The header renders a wide and a compact button; only one owns the shortcut.
+    if (compact) return;
     const onKey = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
       const typing = target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
       if ((e.key === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !typing)) {
         e.preventDefault();
+        setWanted(true);
         setOpen((o) => !o);
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, []);
+  }, [compact]);
 
-  const go = (href: string) => {
-    setOpen(false);
-    router.push(href);
+  const warm = () => {
+    void loadDialog();
   };
 
   return (
@@ -50,7 +44,12 @@ export function SearchCommand({ compact, className }: { compact?: boolean; class
       <Button
         variant="ghost"
         size={compact ? "icon" : "default"}
-        onClick={() => setOpen(true)}
+        onClick={() => {
+          setWanted(true);
+          setOpen(true);
+        }}
+        onPointerEnter={warm}
+        onFocus={warm}
         aria-label="Buscar expedições"
         aria-keyshortcuts="Control+K /"
         className={cn(!compact && "gap-2 px-3 text-muted-foreground", className)}
@@ -65,48 +64,7 @@ export function SearchCommand({ compact, className }: { compact?: boolean; class
           </>
         )}
       </Button>
-      <CommandDialog
-        open={open}
-        onOpenChange={setOpen}
-        title="Buscar no atlas"
-        description="Procure uma expedição pelo nome, tema ou assunto."
-      >
-        <CommandInput placeholder="Terremotos, estrelas, meu nome..." />
-        <CommandList>
-          <CommandEmpty>Esta página ficou fora do mapa. Tente outra palavra.</CommandEmpty>
-          <CommandGroup heading="Atalhos">
-            <CommandItem onSelect={() => go(randomExpeditionHref())}>
-              <Shuffle /> Surpreenda-me
-            </CommandItem>
-            <CommandItem onSelect={() => go("/explorar/")}>
-              <Compass /> Todas as expedições
-            </CommandItem>
-            <CommandItem onSelect={() => go("/diario/")}>
-              <BookMarked /> Meu diário
-            </CommandItem>
-          </CommandGroup>
-          <CommandSeparator />
-          {THEMES.map((t) => {
-            const Icon = THEME_STYLE[t.slug].icon;
-            return (
-              <CommandGroup key={t.slug} heading={t.name}>
-                {EXPEDITIONS.filter((e) => e.theme === t.slug).map((e) => (
-                  <CommandItem
-                    key={e.slug}
-                    value={`${e.title} ${e.tagline} ${t.name} ${e.keywords.join(" ")}`}
-                    onSelect={() => go(expeditionHref(e))}
-                  >
-                    <Icon className={THEME_STYLE[t.slug].text} />
-                    <span className="font-medium">{e.title}</span>
-                    <span className="truncate text-muted-foreground">{e.tagline}</span>
-                    <span className="ml-auto font-mono text-xs text-muted-foreground">{formatNumber(e.id)}</span>
-                  </CommandItem>
-                ))}
-              </CommandGroup>
-            );
-          })}
-        </CommandList>
-      </CommandDialog>
+      {wanted && <SearchDialog open={open} setOpen={setOpen} />}
     </>
   );
 }
