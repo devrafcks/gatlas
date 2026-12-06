@@ -62,10 +62,10 @@ export const GATOLAB = {
       verb: "Preserve",
       url: "https://gatoterra.vercel.app",
       host: "gatoterra.vercel.app",
-      pitch: "A natureza que ainda dá tempo de proteger.",
+      pitch: "A Terra tem memória.",
       detail:
-        "Florestas, biomas e a vida que depende deles, contados com dados abertos. Para entender o que está mudando no chão que pisamos e o que cada um pode fazer para cuidar dele.",
-      finds: ["Florestas e biomas em dados", "Conscientização ambiental", "A vida selvagem perto de você"],
+        "Um observatório ambiental do Brasil: fogo, desmatamento, ar e biodiversidade contados com dados abertos e com a fonte de cada número à vista. Do foco de calor de agora à história ambiental do seu município.",
+      finds: ["Focos de calor do INPE ao vivo", "Os seis biomas e o seu município", "Espécies registradas perto de você"],
       mascot: "naturalista",
       sky: "[--d-ink:#2c7a3a] [--d-deep:#0d3a19]",
     },
