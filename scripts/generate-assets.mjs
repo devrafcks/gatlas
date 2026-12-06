@@ -132,12 +132,12 @@ if (!only || only === "icons") {
   for (const size of [16, 32, 48]) fav.push({ size, data: await renderSvg(page, markSvg({}, size), size) });
   await save(out("src/app/favicon.ico"), ico(fav));
   // Apple touch icon: full-bleed square (iOS rounds the corners itself).
-  const square = markSvg({}, 180).replace('rx="15"', 'rx="0"');
+  const square = markSvg({ radius: 0 }, 180);
   await save(out("src/app/apple-icon.png"), await renderSvg(page, square, 180));
   await save(out("public/icons/icon-192.png"), await renderSvg(page, markSvg({}, 192), 192));
   await save(out("public/icons/icon-512.png"), await renderSvg(page, markSvg({}, 512), 512));
   // Maskable: mark scaled into the 80% safe zone on a full ink square.
-  const maskable = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512"><rect width="64" height="64" fill="#08122F"/><g transform="translate(6.4 6.4) scale(.8)">${markSvg({ background: false }, 64).replace(/^<svg[^>]*>|<\/svg>$/g, "")}</g></svg>`;
+  const maskable = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512"><rect width="64" height="64" fill="#08122F"/><g transform="translate(5.6 5.6) scale(.825)">${markSvg({ background: false }, 64).replace(/^<svg[^>]*>|<\/svg>$/g, "")}</g></svg>`;
   await save(out("public/icons/maskable-512.png"), await renderSvg(page, maskable, 512));
 }
 

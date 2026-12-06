@@ -1,3 +1,4 @@
+import { useId } from "react";
 import { cn } from "@/lib/utils";
 import { markMarkup, spriteMarkup, type SpriteMood, type SpriteVariant, type SpriteTone } from "./sprite";
 
@@ -35,12 +36,13 @@ export function AtlasMascot({
 }
 
 export function GatlasMark({ className, dark }: { className?: string; dark?: boolean }) {
+  const id = `gm${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
   return (
     <svg
       viewBox="0 0 64 64"
       aria-hidden
       className={className}
-      dangerouslySetInnerHTML={{ __html: markMarkup({ background: true, dark }) }}
+      dangerouslySetInnerHTML={{ __html: markMarkup({ background: true, dark, id }) }}
     />
   );
 }

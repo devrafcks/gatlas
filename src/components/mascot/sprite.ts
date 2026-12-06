@@ -165,22 +165,40 @@ export function spriteSvg(opts: SpriteOptions = {}, size = 120) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="${size}" height="${size}">${spriteMarkup({ ...opts, still: true })}</svg>`;
 }
 
-/** Simplified head with orbit: legible down to 16px. */
-export function markMarkup({ background = true, dark = false } = {}) {
-  const bg = background
-    ? `<rect width="64" height="64" rx="15" fill="${dark ? C.paper : C.ink}"/>`
-    : "";
-  const body = dark ? C.ink : C.paper;
-  const eye = dark ? C.paper : C.ink;
-  return `${bg}
-  <g transform="rotate(-14 32 33)"><path d="M6 33 A26 7 0 0 1 58 33" fill="none" stroke="${C.goldLight}" stroke-width="2.6" stroke-linecap="round"/></g>
-  <path d="M16 31 L15 11 L28 21 Z M48 31 L49 11 L36 21 Z" fill="${body}" stroke="${body}" stroke-width="2.4" stroke-linejoin="round"/>
-  <ellipse cx="32" cy="35" rx="18" ry="15.5" fill="${body}"/>
-  <circle cx="25.5" cy="34.5" r="3.6" fill="${eye}"/><circle cx="38.5" cy="34.5" r="3.6" fill="${eye}"/>
-  <path d="M30 41 L34 41 L32 43.4 Z" fill="${C.gold}"/>
-  <g transform="rotate(-14 32 33)"><path d="M58 33 A26 7 0 0 1 6 33" fill="none" stroke="${C.goldLight}" stroke-width="2.6" stroke-linecap="round"/><circle cx="50" cy="38.2" r="3" fill="${C.goldLight}"/></g>`;
+/**
+ * The Gatolab family mark, Gatlas edition: a seated cat whose lower body is a
+ * small globe drawn as a graticule, circled by an amber orbit, with a star.
+ * Gatélite fills the sphere with scan lines, Gatoterra with contour lines.
+ * Drawn on a 120 grid and placed into the 64 tile.
+ */
+export function markFigure({ ink = C.paper, cut = C.ink, accent = C.goldLight, id = "gm" } = {}) {
+  const ring = (d: string, w: number, c: string) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+  const back = "M18 86 A42 9.5 0 0 1 102 86";
+  const front = "M102 86 A42 9.5 0 0 1 18 86";
+  return `<defs><clipPath id="${id}s"><circle cx="60" cy="86" r="27"/></clipPath></defs>
+  <g transform="rotate(-14 60 86)">${ring(back, 3, accent)}</g>
+  <circle cx="60" cy="86" r="27" fill="${ink}"/>
+  <g clip-path="url(#${id}s)" fill="none" stroke="${cut}" stroke-width="2.2">
+    <ellipse cx="60" cy="86" rx="11" ry="27"/><path d="M60 58 V114 M34 77 Q60 72 86 77 M33 86 H87 M34 95 Q60 100 86 95"/>
+  </g>
+  <path d="M46.5 28 L43.5 7.5 L57.5 18.5 Z M73.5 28 L76.5 7.5 L62.5 18.5 Z" fill="${ink}" stroke="${ink}" stroke-width="2" stroke-linejoin="round"/>
+  <ellipse cx="60" cy="31" rx="14.5" ry="13" fill="${ink}"/>
+  <circle cx="54.2" cy="31" r="2.7" fill="${cut}"/><circle cx="65.8" cy="31" r="2.7" fill="${cut}"/>
+  <path d="M45.5 66 C44.5 53 50 46.5 60 46.5 C70 46.5 75.5 53 74.5 66 Z" fill="${ink}"/>
+  <path d="M84 101 C98 100 105 89 102 78 C100.5 71.5 93.5 71 94 77" fill="none" stroke="${ink}" stroke-width="5.4" stroke-linecap="round"/>
+  <g transform="rotate(-14 60 86)">${ring(front, 7.5, cut)}${ring(front, 3, accent)}<circle cx="44" cy="95" r="3.8" fill="${accent}" stroke="${cut}" stroke-width="2"/></g>
+  <path d="M24 6C25 13 27 15 34 16C27 17 25 19 24 26C23 19 21 17 14 16C21 15 23 13 24 6Z" fill="${accent}"/>`;
 }
 
-export function markSvg(opts: { background?: boolean; dark?: boolean } = {}, size = 64) {
+/** The mark in its 64 tile: ink tile with a paper cat, or (dark) a paper tile for dark grounds. */
+export function markMarkup({ background = true, dark = false, radius = 15, id = "gm" }: { background?: boolean; dark?: boolean; radius?: number; id?: string } = {}) {
+  const tile = dark ? C.paper : C.ink;
+  const ink = dark ? C.ink : C.paper;
+  const accent = dark ? C.gold : C.goldLight;
+  const bg = background ? `<rect width="64" height="64" rx="${radius}" fill="${tile}"/>` : "";
+  return `${bg}<g transform="translate(3 3) scale(0.48)">${markFigure({ ink, cut: background ? tile : C.night, accent, id })}</g>`;
+}
+
+export function markSvg(opts: { background?: boolean; dark?: boolean; radius?: number; id?: string } = {}, size = 64) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="${size}" height="${size}">${markMarkup(opts)}</svg>`;
 }
